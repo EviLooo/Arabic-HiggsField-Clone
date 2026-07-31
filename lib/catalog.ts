@@ -17,8 +17,15 @@ export function toCredits(usd: number) {
 }
 
 /** "1 credit", "1,250 credits". */
-export function formatCredits(credits: number) {
-  return `${credits.toLocaleString()} ${credits === 1 ? "credit" : "credits"}`
+export function formatCredits(credits: number, locale: "ar" | "en" = "en") {
+  if (locale === "ar") {
+    const form = new Intl.PluralRules("ar").select(credits)
+    if (form === "one") return "نقطة واحدة"
+    if (form === "two") return "نقطتان"
+    const unit = form === "few" ? "نقاط" : form === "many" ? "نقطةً" : "نقطة"
+    return `${credits.toLocaleString("ar-u-nu-latn")} ${unit}`
+  }
+  return `${credits.toLocaleString("en")} ${credits === 1 ? "credit" : "credits"}`
 }
 
 // ---------------------------------------------------------------- video

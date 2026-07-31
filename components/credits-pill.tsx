@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import Link from "next/link"
 import { SparkleIcon } from "lucide-react"
 
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils"
 
 /** The active organization's credit balance, linking to where it went. */
 export function CreditsPill() {
+  const t = useT()
   const balance = useCredits()
 
   return (
@@ -21,7 +23,7 @@ export function CreditsPill() {
     >
       <SparkleIcon data-icon="inline-start" className="fill-primary text-primary" />
       {balance === null ? "–" : balance.toLocaleString()}
-      <span className="font-medium text-muted-foreground max-lg:hidden">credits</span>
+      <span className="font-medium text-muted-foreground max-lg:hidden">{t("credits")}</span>
     </Link>
   )
 }

@@ -1,8 +1,10 @@
 "use client"
 
+import { useT } from "@/components/language"
+import { preview } from "@/lib/preview"
 import { useId, useState } from "react"
 import Image from "next/image"
-import { useAuth, useClerk } from "@clerk/nextjs"
+import { useStudioSession } from "@/components/studio-session"
 import {
   CheckIcon,
   PlusIcon,
@@ -57,10 +59,11 @@ const dialogClass =
   "flex flex-col gap-0 rounded-[18px] bg-card p-0 ring-white/10"
 
 function DialogBar({ title, description }: { title: string; description: string }) {
+  const t = useT()
   return (
     <div className="flex h-13 shrink-0 items-center px-4">
-      <DialogTitle className="font-sans text-sm font-semibold">{title}</DialogTitle>
-      <DialogDescription className="sr-only">{description}</DialogDescription>
+      <DialogTitle className="font-sans text-sm font-semibold">{t(title)}</DialogTitle>
+      <DialogDescription className="sr-only">{t(description)}</DialogDescription>
     </div>
   )
 }
@@ -73,6 +76,7 @@ function GenrePicker({
   value: string
   onValueChange: (value: string) => void
 }) {
+  const t = useT()
   const [previewing, setPreviewing] = useState<string | null>(null)
   const selected = findChoice(CINEMA_GENRES, value)!
   const preview = findChoice(CINEMA_GENRES, previewing) ?? selected
@@ -87,11 +91,11 @@ function GenrePicker({
           height={22}
           className="size-5.5 shrink-0 rounded-full object-cover"
         />
-        <span className="text-muted-foreground">Genre:</span>
-        <span className="font-semibold">{selected.name}</span>
+        <span className="text-muted-foreground">{t("Genre")}:</span>
+        <span className="font-semibold">{t(selected.name)}</span>
       </DialogTrigger>
       <DialogContent className={cn(dialogClass, "sm:max-w-140")}>
-        <DialogBar title="Genre" description="Sets the pacing and mood of the shot." />
+        <DialogBar title={t("Genre")} description={t("Sets the pacing and mood of the shot.")} />
         <div className="flex gap-2 px-2 pb-2 max-sm:flex-col">
           <div className="flex min-h-48 flex-1 flex-col items-center justify-center gap-4 rounded-xl bg-panel p-4">
             <Image
@@ -102,8 +106,8 @@ function GenrePicker({
               className="size-32 rounded-full object-cover sm:size-50"
             />
             <p className="max-w-60 text-center text-xs/4.25 text-muted-foreground">
-              {preview.direction.replace(/^[^:]+:\s*/, "") ||
-                "No genre: the scene sets its own pacing and mood."}
+              {t(preview.direction.replace(/^[^:]+:\s*/, "") ||
+                "No genre: the scene sets its own pacing and mood.")}
             </p>
           </div>
           <ul className="flex shrink-0 flex-col gap-0.5 sm:w-50">
@@ -115,7 +119,7 @@ function GenrePicker({
                   onClick={() => onValueChange(genre.id)}
                   onPointerEnter={() => setPreviewing(genre.id)}
                   onFocus={() => setPreviewing(genre.id)}
-                  className="flex h-12 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-left text-sm text-subtle outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-foreground"
+                  className="flex h-12 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-start text-sm text-subtle outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-foreground"
                 >
                   <Image
                     src={genreImage(genre.id)}
@@ -124,7 +128,7 @@ function GenrePicker({
                     height={30}
                     className="size-7.5 shrink-0 rounded-full object-cover"
                   />
-                  <span className="flex-1">{genre.name}</span>
+                  <span className="flex-1">{t(genre.name)}</span>
                   {genre.id === value && (
                     <CheckIcon aria-hidden="true" className="size-4 text-primary" strokeWidth={2.5} />
                   )}
@@ -159,18 +163,19 @@ function RigPicker({
   icon: LucideIcon
   columns: RigColumn[]
 }) {
+  const t = useT()
   // The chip names what was picked; parts left on Auto go unmentioned.
   const picked = columns.flatMap((column) => {
     const choice = findChoice(column.choices, column.value)
-    return choice && choice.id !== "auto" ? [choice.name] : []
+    return choice && choice.id !== "auto" ? [t(choice.name)] : []
   })
 
   return (
     <Dialog>
       <DialogTrigger className={chipClass}>
         <Icon aria-hidden="true" className="size-3.5 shrink-0 text-soft" />
-        <span className="text-muted-foreground">{label}:</span>
-        <span className="truncate font-semibold">{picked.join(", ") || "Auto"}</span>
+        <span className="text-muted-foreground">{t(label)}:</span>
+        <span className="truncate font-semibold">{picked.join(", ") || t("Auto")}</span>
       </DialogTrigger>
       <DialogContent
         className={cn(dialogClass, columns.length > 2 ? "sm:max-w-180" : "sm:max-w-100")}
@@ -188,7 +193,7 @@ function RigPicker({
               className="flex flex-col gap-1.5 rounded-xl bg-panel px-2 pt-3 pb-2"
             >
               <legend className="float-left pb-1 text-center text-[10px]/3.5 font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-                {column.label}
+                {t(column.label)}
               </legend>
               {column.choices.map((choice) => (
                 <button
@@ -198,7 +203,7 @@ function RigPicker({
                   onClick={() => column.onValueChange(choice.id)}
                   className="flex h-11 items-center justify-center rounded-full border-[1.5px] border-transparent bg-muted px-2 text-center text-[13px]/4 font-medium text-soft outline-none transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:font-semibold aria-pressed:text-primary"
                 >
-                  {choice.name}
+                  {t(choice.name)}
                 </button>
               ))}
             </fieldset>
@@ -219,9 +224,9 @@ function StartFrame({
   onChange: (upload: Upload | null) => void
   onUploadingChange: (uploading: boolean) => void
 }) {
+  const t = useT()
   const id = useId()
-  const clerk = useClerk()
-  const { isSignedIn } = useAuth()
+  const { isSignedIn, openSignIn } = useStudioSession()
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -233,7 +238,7 @@ function StartFrame({
     try {
       onChange(await uploadFile(file))
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "The upload failed.")
+      setError(cause instanceof Error ? cause.message : t("The upload failed."))
     } finally {
       setUploading(false)
       onUploadingChange(false)
@@ -246,10 +251,10 @@ function StartFrame({
         {/* A local preview of the member's own file; nothing to optimize. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={value.previewUrl} alt="" className="size-5.5 rounded-sm object-cover" />
-        Start frame
+        {t("Start frame")}
         <button
           type="button"
-          aria-label="Remove start frame"
+          aria-label={t("Remove start frame")}
           onClick={() => onChange(null)}
           className="flex size-5.5 items-center justify-center rounded-sm text-soft outline-none hover:bg-raised focus-visible:ring-3 focus-visible:ring-ring/50"
         >
@@ -264,9 +269,9 @@ function StartFrame({
       htmlFor={id}
       // Uploads belong to an organization, so visitors sign in first.
       onClick={(event) => {
-        if (!isSignedIn) {
+        if (!isSignedIn && !preview) {
           event.preventDefault()
-          clerk.openSignIn()
+          openSignIn()
         }
       }}
       className={cn(
@@ -287,7 +292,7 @@ function StartFrame({
         }}
       />
       {uploading ? <Spinner /> : <PlusIcon aria-hidden="true" className="size-3.5" />}
-      {error ?? "Start frame"}
+      {error ?? t("Start frame")}
     </label>
   )
 }
@@ -297,6 +302,7 @@ function StartFrame({
  * the scene in the composer, and generate. Shots collect in a grid below.
  */
 export function CinemaStudio() {
+  const t = useT()
   // Explore can open the studio with a genre already picked.
   const [genre, setGenre] = useState(() => pickedGenre() ?? CINEMA_GENRES[0].id)
   const [prompt, setPrompt] = useState("")
@@ -363,9 +369,9 @@ export function CinemaStudio() {
           />
         </div>
         <h1 className="text-center font-heading text-[30px]/8.5 font-bold tracking-[-0.02em] uppercase sm:text-[44px]/12 xl:text-[56px]/14.5">
-          Set the camera.
+          {t("Set the camera.")}
           <br />
-          <span className="text-primary">Shoot the impossible.</span>
+          <span className="text-primary">{t("Shoot the impossible.")}</span>
         </h1>
       </div>
 
@@ -373,9 +379,9 @@ export function CinemaStudio() {
         <div className="flex max-w-full flex-wrap justify-center gap-1 rounded-[20px] border bg-card p-1">
           <GenrePicker value={genre} onValueChange={setGenre} />
           <RigPicker
-            label="Style"
-            title="Style settings"
-            description="How the camera moves and how the scene is lit."
+            label={t("Style")}
+            title={t("Style settings")}
+            description={t("How the camera moves and how the scene is lit.")}
             icon={SunIcon}
             columns={[
               { label: "Movement", choices: CINEMA_MOVEMENTS, value: movement, onValueChange: setMovement },
@@ -383,9 +389,9 @@ export function CinemaStudio() {
             ]}
           />
           <RigPicker
-            label="Camera"
-            title="Camera settings"
-            description="The camera, lens, focal length and aperture the shot is made on."
+            label={t("Camera")}
+            title={t("Camera settings")}
+            description={t("The camera, lens, focal length and aperture the shot is made on.")}
             icon={VideoIcon}
             columns={[
               { label: "Camera", choices: CINEMA_CAMERAS, value: camera, onValueChange: setCamera },
@@ -403,8 +409,8 @@ export function CinemaStudio() {
               // The server refuses a longer scene.
               maxLength={4000}
               onChange={(event) => setPrompt(event.target.value)}
-              placeholder="Describe your scene, like “A detective studies a photograph under a desk lamp”"
-              aria-label="Scene"
+              placeholder={t("Describe your scene, like “A detective studies a photograph under a desk lamp”")}
+              aria-label={t("Scene")}
             />
             <div className="flex flex-wrap items-center gap-1.5">
               <StartFrame
@@ -413,26 +419,26 @@ export function CinemaStudio() {
                 onUploadingChange={setUploadingFrame}
               />
               <OptionSelect
-                label="Aspect ratio"
+                label={t("Aspect ratio")}
                 value={aspectRatio}
                 onValueChange={setAspectRatio}
                 options={CINEMA_MODEL.aspectRatios.map((value) => ({ value, label: value }))}
                 className={pillSelectClass}
               />
               <OptionSelect
-                label="Resolution"
+                label={t("Resolution")}
                 value={resolution}
                 onValueChange={setResolution}
                 options={CINEMA_MODEL.resolutions.map((value) => ({ value, label: value }))}
                 className={pillSelectClass}
               />
               <OptionSelect
-                label="Duration"
+                label={t("Duration")}
                 value={duration}
                 onValueChange={setDuration}
                 options={CINEMA_MODEL.durations.map((value) => ({
                   value,
-                  label: `${value}s`,
+                  label: `${value}${t("s")}`,
                 }))}
                 className={pillSelectClass}
               />
@@ -440,14 +446,14 @@ export function CinemaStudio() {
                 size="sm"
                 pressed={audio}
                 onPressedChange={setAudio}
-                aria-label="Generate audio"
+                aria-label={t("Generate audio")}
                 className={cn(
                   "h-8 rounded-[9px] bg-secondary px-2.5 text-xs font-semibold text-foreground aria-pressed:bg-secondary",
                   !audio && "text-muted-foreground"
                 )}
               >
                 {audio ? <Volume1Icon /> : <VolumeXIcon />}
-                {audio ? "On" : "Off"}
+                {audio ? t("On") : t("Off")}
               </Toggle>
             </div>
           </div>
@@ -464,9 +470,9 @@ export function CinemaStudio() {
 
       <StudioGenerations
         kind="cinema"
-        title="My generations"
+        title={t("My generations")}
         unit="shot"
-        empty="Shots your organization directs show up here."
+        empty={t("Shots your organization directs show up here.")}
       />
     </>
   )

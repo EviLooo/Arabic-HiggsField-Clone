@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useSyncExternalStore } from "react"
-import { useAuth } from "@clerk/nextjs"
+import { useStudioSession } from "@/components/studio-session"
 
 let balance: number | null = null
 const listeners = new Set<() => void>()
@@ -37,7 +37,7 @@ export async function refreshCredits() {
 
 /** The active organization's credits, or null while unknown or signed out. */
 export function useCredits() {
-  const { orgId } = useAuth()
+  const { orgId } = useStudioSession()
 
   useEffect(() => {
     // Either way, a load still out for the previous organization is dropped.

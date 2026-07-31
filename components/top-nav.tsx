@@ -1,3 +1,4 @@
+import { getTranslator } from "@/lib/i18n/server"
 import Link from "next/link"
 
 import { AccountActions } from "@/components/account-actions"
@@ -11,7 +12,8 @@ const navItemClass = cn(
   "rounded-md px-3 text-subtle data-active:bg-secondary data-active:text-foreground"
 )
 
-export function TopNav() {
+export async function TopNav() {
+  const t = await getTranslator()
   return (
     <header className="flex h-15 shrink-0 items-center justify-between gap-3 px-4">
       <div className="flex items-center gap-5">
@@ -19,21 +21,21 @@ export function TopNav() {
           {/* The mark alone until there is room for the name. */}
           <Logo className="max-lg:[&>span:last-child]:hidden" />
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-1 max-md:hidden">
+        <nav aria-label={t("Main")} className="flex items-center gap-1 max-md:hidden">
           <NavLink href="/" exact className={navItemClass}>
-            Explore
+            {t("Explore")}
           </NavLink>
           <NavLink href="/video" className={navItemClass}>
-            Video
+            {t("Video")}
           </NavLink>
           <NavLink href="/image" className={navItemClass}>
-            Image
+            {t("Image")}
           </NavLink>
           <NavLink href="/audio" className={navItemClass}>
-            Audio
+            {t("Audio")}
           </NavLink>
           <NavLink href="/studios" className={navItemClass}>
-            Studios
+            {t("Studios")}
           </NavLink>
         </nav>
       </div>

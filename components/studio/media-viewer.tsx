@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import {
   CheckIcon,
@@ -35,9 +36,9 @@ import { describeStudioJob, isStudioSettings } from "@/lib/studio-jobs"
 import { cn } from "@/lib/utils"
 
 /** The name and facts the viewer shows for a job. */
-function describe(job: Job) {
+function describe(job: Job, locale: "ar" | "en") {
   const settings = job.settings
-  const created = { label: "Created", value: formatTimestamp(job.createdAt) }
+  const created = { label: "Created", value: formatTimestamp(job.createdAt, locale) }
 
   if (settings.kind === "video") {
     const model = getVideoModel(settings.model)?.name ?? settings.model
@@ -115,6 +116,7 @@ function parseRatio(ratio: string) {
 }
 
 function CopyPrompt({ prompt }: { prompt: string }) {
+  const t = useT()
   const [copied, setCopied] = useState(false)
 
   return (
@@ -133,7 +135,7 @@ function CopyPrompt({ prompt }: { prompt: string }) {
       ) : (
         <CopyIcon data-icon="inline-start" />
       )}
-      {copied ? "Copied" : "Copy"}
+      {copied ? t("Copied") : t("Copy")}
     </Button>
   )
 }
@@ -152,7 +154,8 @@ type MediaViewerProps = {
  * with its own controls, and what made it on the right.
  */
 export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
-  const { title, type, ratio, details } = describe(job)
+  const t = useT()
+  const { title, type, ratio, details } = describe(job, t.locale)
   // The requested ratio until the media reports its own.
   const [measured, setMeasured] = useState<{ url: string; ratio: number }>()
 
@@ -188,7 +191,7 @@ export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
                 <Button
                   variant="secondary"
                   size="icon-lg"
-                  aria-label="Previous image"
+                  aria-label={t("Previous image")}
                   onClick={() => step(-1)}
                   className={cn(stepClass, "max-lg:left-6")}
                 >
@@ -242,7 +245,7 @@ export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
                 <Button
                   variant="secondary"
                   size="icon-lg"
-                  aria-label="Next image"
+                  aria-label={t("Next image")}
                   onClick={() => step(1)}
                   className={cn(stepClass, "max-lg:right-6")}
                 >
@@ -255,10 +258,10 @@ export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
               <div className="flex items-center justify-between gap-3 max-lg:pr-0">
                 <div className="flex min-w-0 flex-col gap-px">
                   <DialogTitle className="truncate font-sans text-sm/4.5 font-semibold">
-                    {title}
+                    {t(title)}
                   </DialogTitle>
                   <DialogDescription className="text-xs/4">
-                    {type} · {formatCredits(job.credits)}
+                    {t(type)} · {formatCredits(job.credits, t.locale)}
                   </DialogDescription>
                 </div>
                 <DialogClose
@@ -271,7 +274,7 @@ export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
                   }
                 >
                   <XIcon />
-                  <span className="sr-only">Close</span>
+                  <span className="sr-only">{t("Close")}</span>
                 </DialogClose>
               </div>
 
@@ -281,7 +284,7 @@ export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
                     <section className="flex flex-col gap-2.5 rounded-[12px] border bg-card p-3.5">
                       <div className="flex items-center justify-between">
                         <h3 className="text-[11px]/3.5 font-semibold tracking-[0.06em] text-muted-foreground uppercase">
-                          Prompt
+                          {t("Prompt")}
                         </h3>
                         <CopyPrompt prompt={job.settings.prompt} />
                       </div>
@@ -296,8 +299,8 @@ export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
                         key={detail.label}
                         className="flex h-10 items-center justify-between gap-4 text-[13px]/4"
                       >
-                        <dt className="text-muted-foreground">{detail.label}</dt>
-                        <dd className="truncate font-semibold">{detail.value}</dd>
+                        <dt className="text-muted-foreground">{t(detail.label)}</dt>
+                        <dd className="truncate font-semibold">{t(detail.value)}</dd>
                       </div>
                     ))}
                   </dl>
@@ -313,7 +316,7 @@ export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
                   )}
                 >
                   <DownloadIcon data-icon="inline-start" />
-                  Download
+                  {t("Download")}
                 </a>
                 <Button
                   variant="secondary"
@@ -325,7 +328,7 @@ export function MediaViewer({ job, index, onIndexChange }: MediaViewerProps) {
                   className="h-11 rounded-[10px] px-4 text-sm font-semibold"
                 >
                   <Trash2Icon data-icon="inline-start" />
-                  Remove
+                  {t("Remove")}
                 </Button>
               </div>
             </aside>

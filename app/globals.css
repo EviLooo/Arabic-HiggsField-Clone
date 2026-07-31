@@ -129,3 +129,16 @@
     display: none !important;
   }
 }
+
+/* Arabic letter joins and vowel marks need untracked, taller lines. */
+html[lang="ar"] body, html[lang="ar"] .font-heading {
+  font-family: var(--font-arabic), var(--font-inter), sans-serif;
+}
+html[lang="ar"] :is(h1,h2,h3,p,span,a,button,label,textarea) {
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: max(1.45em, 1rem);
+}
+html[dir="rtl"] :is(.lucide-chevron-right,.lucide-chevron-left,.lucide-arrow-left,.lucide-arrow-right) {
+  transform: scaleX(-1);
+}

@@ -1,3 +1,5 @@
+import { NextResponse, type NextRequest } from "next/server"
+import { preview } from "@/lib/preview"
 import { clerkMiddleware } from "@clerk/nextjs/server"
 
 const MB = 1024 * 1024
@@ -11,7 +13,7 @@ const MB = 1024 * 1024
 const BODY_LIMIT = 1 * MB
 const UPLOAD_BODY_LIMIT = 101 * MB
 
-export default clerkMiddleware(async (auth, request) => {
+const authenticated = clerkMiddleware(async (auth, request) => {
   // A body with no declared length could be any size.
   if (request.headers.has("transfer-encoding")) {
     return new Response("Length required.", { status: 411 })
@@ -28,6 +30,20 @@ export default clerkMiddleware(async (auth, request) => {
     return Response.json({ error: "Sign in first." }, { status: 401 })
   }
 })
+
+// In local preview the public pages work without any external services.
+export default preview
+  ? (request: NextRequest) => {
+      const path = request.nextUrl.pathname
+      if (path.startsWith("/api/")) {
+        return Response.json({ error: "Local preview" }, { status: 503 })
+      }
+      if (/^\/(sign-in|sign-up|session-tasks)(\/|$)/.test(path)) {
+        return NextResponse.redirect(new URL("/", request.url))
+      }
+      return NextResponse.next()
+    }
+  : authenticated
 
 export const config = {
   matcher: [

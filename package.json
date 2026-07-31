@@ -10,7 +10,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "test": "tsx --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:preview": "playwright test tests/preview.spec.ts --workers=1"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1184.0",

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import { DownloadIcon, Trash2Icon, TriangleAlertIcon } from "lucide-react"
 
@@ -43,6 +44,7 @@ import { cn } from "@/lib/utils"
 const clipClass = "flex min-h-33 shrink-0 items-center gap-4.5 rounded-xl border px-4.5 py-4"
 
 function Clip({ job }: { job: Job }) {
+  const t = useT()
   const settings = job.settings as AudioSettings
   const voice = getVoice(settings.voice)
   const output = job.outputs[0]
@@ -51,7 +53,7 @@ function Clip({ job }: { job: Job }) {
     <Button
       variant="secondary"
       size="icon"
-      aria-label="Remove"
+      aria-label={t("Remove")}
       onClick={() => removeJob("audio", job.id)}
       className="rounded-md"
     >
@@ -64,7 +66,7 @@ function Clip({ job }: { job: Job }) {
       <li className={cn(clipClass, "bg-card")}>
         <TriangleAlertIcon aria-hidden="true" className="size-7 shrink-0 text-destructive" />
         <p className="flex-1 text-[13px]/4.75 text-muted-foreground">
-          {job.error} Your credits were refunded.
+          {t("Generation failed")} {t("Your credits were refunded.")}
         </p>
         {remove}
       </li>
@@ -80,12 +82,12 @@ function Clip({ job }: { job: Job }) {
               <Spinner className="size-11 shrink-0 text-primary" />
               <div className="flex flex-col gap-1.5">
                 <p className="font-heading text-[15px] font-bold uppercase">
-                  {lost ? "Lost the connection" : (step ?? "Starting")}
+                  {lost ? t("Lost the connection") : t(step ?? "Starting")}
                 </p>
                 <p className="text-[13px] text-muted-foreground">
                   {lost
-                    ? "Reload to check on it again."
-                    : "Usually ready in a few seconds."}
+                    ? t("Reload to check on it again.")
+                    : t("Usually ready in a few seconds.")}
                 </p>
               </div>
             </>
@@ -110,7 +112,7 @@ function Clip({ job }: { job: Job }) {
         <div className="flex flex-wrap gap-1.5">
           {[
             getSpeechModel(settings.model)?.name ?? settings.model,
-            formatCredits(job.credits),
+            formatCredits(job.credits, t.locale),
           ].map((spec) => (
             <Badge
               key={spec}
@@ -121,12 +123,12 @@ function Clip({ job }: { job: Job }) {
             </Badge>
           ))}
         </div>
-        <p className="text-xs text-faint">{formatTimestamp(job.createdAt)}</p>
+        <p className="text-xs text-faint">{formatTimestamp(job.createdAt, t.locale)}</p>
       </div>
       <div className="flex shrink-0 flex-col gap-1.5">
         <a
           href={`${output.url}&download`}
-          aria-label="Download"
+          aria-label={t("Download")}
           className={cn(
             buttonVariants({ variant: "secondary", size: "icon" }),
             "rounded-md"
@@ -142,6 +144,7 @@ function Clip({ job }: { job: Job }) {
 
 /** Text to Speech: a script, a voice and a model, and the clips made so far. */
 export function AudioStudio() {
+  const t = useT()
   const jobs = useJobs("audio")
   const [script, setScript] = useState("")
   const [voice, setVoice] = useState(VOICES[0].id)
@@ -160,14 +163,14 @@ export function AudioStudio() {
       <Rail>
         <div className="flex shrink-0 border-b">
           <h1 className="flex h-9 items-center border-b-2 border-primary text-sm font-semibold">
-            Text to Speech
+            {t("Text to Speech")}
           </h1>
         </div>
 
         <InputGroup className="min-h-50 shrink-0 rounded-xl">
           <InputGroupAddon align="block-start" className="px-3 pt-3">
             <Label htmlFor="script" className="text-xs/4 text-muted-foreground">
-              Script
+              {t("Script")}
             </Label>
           </InputGroupAddon>
           <InputGroupTextarea
@@ -175,7 +178,7 @@ export function AudioStudio() {
             value={script}
             maxLength={SPEECH_MAX_CHARS}
             onChange={(event) => setScript(event.target.value)}
-            placeholder="Type what the voice should say"
+            placeholder={t("Type what the voice should say")}
             className="px-3 py-1.5 text-sm/5.25 placeholder:text-faint md:text-sm/5.25"
           />
           <InputGroupAddon
@@ -187,12 +190,12 @@ export function AudioStudio() {
         </InputGroup>
 
         <section className="flex shrink-0 flex-col gap-2 rounded-xl border bg-card p-2.5">
-          <h2 className="text-xs/4 font-semibold">Voice</h2>
+          <h2 className="text-xs/4 font-semibold">{t("Voice")}</h2>
           <ToggleGroup
             value={[voice]}
             onValueChange={([next]) => next && setVoice(next as string)}
             spacing={1.5}
-            aria-label="Voice"
+            aria-label={t("Voice")}
             className="grid w-full grid-cols-2"
           >
             {VOICES.map((candidate) => (
@@ -208,10 +211,10 @@ export function AudioStudio() {
                 />
                 <span className="flex min-w-0 flex-col items-start gap-px">
                   <span className="font-heading text-[13px] font-bold uppercase group-aria-pressed/voice:text-primary">
-                    {candidate.name}
+                    {t(candidate.name)}
                   </span>
                   <span className="truncate text-[11px] font-normal text-muted-foreground">
-                    {candidate.tone}
+                    {t(candidate.tone)}
                   </span>
                 </span>
               </ToggleGroupItem>
@@ -221,7 +224,7 @@ export function AudioStudio() {
 
         <OptionSelect
           stacked
-          label="Model"
+          label={t("Model")}
           value={model.id}
           onValueChange={setModelId}
           options={SPEECH_MODELS.map((candidate) => ({
@@ -243,16 +246,16 @@ export function AudioStudio() {
 
       <Panel>
         <PanelHeader>
-          <h2 className="font-heading text-lg/5.5 font-bold uppercase">History</h2>
+          <h2 className="font-heading text-lg/5.5 font-bold uppercase">{t("History")}</h2>
         </PanelHeader>
         {jobs.length === 0 ? (
           <Empty className="flex-1">
             <EmptyHeader>
               <EmptyTitle className="font-heading font-bold uppercase">
-                Ready to give your scene a voice?
+                {t("Ready to give your scene a voice?")}
               </EmptyTitle>
               <EmptyDescription>
-                Voiceovers your organization records show up here.
+                {t("Voiceovers your organization records show up here.")}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { Suspense } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -44,23 +45,24 @@ const options: { value: string; label: string }[] = [
 ]
 
 function Sidebar({ slug }: { slug: StudioSlug }) {
+  const t = useT()
   const router = useRouter()
   const jobs = useJobs(slug)
   const Icon = ICONS[slug]
   const home = `/studios/${slug}`
 
   return (
-    <aside className="flex shrink-0 flex-col gap-2 px-4 pb-3 max-lg:border-b lg:w-56 lg:justify-between lg:gap-3 lg:border-r lg:px-2 lg:py-3">
+    <aside className="flex shrink-0 flex-col gap-2 px-4 pb-3 max-lg:border-b lg:w-56 lg:justify-between lg:gap-3 lg:border-e lg:px-2 lg:py-3">
       <div className="flex flex-col gap-2 lg:gap-3">
         <Select
-          items={options}
+          items={options.map((item) => ({ ...item, label: t(item.label) }))}
           value={slug as string}
           onValueChange={(next) =>
             router.push(next === HUB ? "/studios" : `/studios/${next}`)
           }
         >
           <SelectTrigger
-            aria-label="Studio"
+            aria-label={t("Studio")}
             className="w-full gap-2.25 rounded-[10px] px-2 text-[13px] font-semibold data-[size=default]:h-11"
           >
             <span className="flex min-w-0 items-center gap-2.25">
@@ -74,7 +76,7 @@ function Sidebar({ slug }: { slug: StudioSlug }) {
             <SelectGroup>
               {options.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
-                  {option.label}
+                  {t(option.label)}
                 </SelectItem>
               ))}
             </SelectGroup>
@@ -83,16 +85,16 @@ function Sidebar({ slug }: { slug: StudioSlug }) {
 
         {/* Two equal tabs below `lg`, where there is no column to list them in. */}
         <nav
-          aria-label="Studio"
+          aria-label={t("Studio")}
           className="flex gap-1 max-lg:rounded-[12px] max-lg:bg-card max-lg:p-1 lg:flex-col lg:gap-0.5"
         >
           <NavLink href={home} exact className={itemClass}>
             <HouseIcon aria-hidden="true" className="size-4 shrink-0" />
-            Home
+            {t("Home")}
           </NavLink>
           <NavLink href={`${home}/generations`} className={itemClass}>
             <FolderIcon aria-hidden="true" className="size-4 shrink-0" />
-            <span className="truncate lg:flex-1">My generations</span>
+            <span className="truncate lg:flex-1">{t("My generations")}</span>
             <span className="text-xs font-normal text-faint tabular-nums">
               {jobs.length}
             </span>
@@ -103,7 +105,7 @@ function Sidebar({ slug }: { slug: StudioSlug }) {
       {/* Below `lg` the way back to the hub is the last entry of the switcher. */}
       <Link href="/studios" className={cn(itemClass, "max-lg:hidden")}>
         <ChevronLeftIcon aria-hidden="true" className="size-4 shrink-0" />
-        All studios
+        {t("All studios")}
       </Link>
     </aside>
   )

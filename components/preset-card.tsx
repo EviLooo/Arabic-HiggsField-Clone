@@ -1,3 +1,6 @@
+"use client"
+
+import { useT } from "@/components/language"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -24,8 +27,9 @@ export function PresetCard({
   onSelect,
   className,
 }: PresetCardProps) {
+  const t = useT()
   const classes = cn(
-    "relative flex items-end overflow-clip rounded-[12px] border-2 border-transparent p-3 text-left outline-none transition-[filter] hover:brightness-110 focus-visible:ring-3 focus-visible:ring-ring/50",
+    "relative flex items-end overflow-clip rounded-[12px] border-2 border-transparent p-3 text-start outline-none transition-[filter] hover:brightness-110 focus-visible:ring-3 focus-visible:ring-ring/50",
     selected && "border-primary",
     className
   )
@@ -47,10 +51,10 @@ export function PresetCard({
             selected && "text-primary"
           )}
         >
-          {preset.name}
+          {t(preset.name)}
         </span>
         {description && (
-          <span className="text-[13px]/4 text-soft">{description}</span>
+          <span className="text-[13px]/4 text-soft">{t(description)}</span>
         )}
       </span>
     </>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import { DownloadIcon, MinusIcon, PlusIcon, Trash2Icon, TriangleAlertIcon } from "lucide-react"
 
@@ -50,11 +51,12 @@ function tileStyle(aspectRatio: string) {
 }
 
 function RemoveButton({ job }: { job: Job }) {
+  const t = useT()
   return (
     <Button
       variant="secondary"
       size="icon"
-      aria-label="Remove"
+      aria-label={t("Remove")}
       onClick={() => removeJob("image", job.id)}
       className="rounded-md bg-background/60"
     >
@@ -65,6 +67,7 @@ function RemoveButton({ job }: { job: Job }) {
 
 /** One job's tiles: its images, or a placeholder per image while it runs. */
 function JobTiles({ job }: { job: Job }) {
+  const t = useT()
   const [viewing, setViewing] = useState<number | null>(null)
   const settings = job.settings as ImageSettings
   const style = tileStyle(settings.aspectRatio)
@@ -78,7 +81,7 @@ function JobTiles({ job }: { job: Job }) {
       >
         <TriangleAlertIcon aria-hidden="true" className="size-7 text-destructive" />
         <p className="text-xs/4.5 text-muted-foreground">
-          {job.error} Your credits were refunded.
+          {t("Generation failed")} {t("Your credits were refunded.")}
         </p>
         <RemoveButton job={job} />
       </li>
@@ -97,12 +100,12 @@ function JobTiles({ job }: { job: Job }) {
             >
               {lost ? (
                 <p className="px-6 text-xs/4.5 text-muted-foreground">
-                  Lost the connection. Reload to check again.
+                  {t("Lost the connection. Reload to check again.")}
                 </p>
               ) : (
                 <>
                   <Spinner className="size-9 text-primary" />
-                  <p className="font-heading text-sm font-bold uppercase">Generating</p>
+                  <p className="font-heading text-sm font-bold uppercase">{t("Generating")}</p>
                   <p className="text-xs text-muted-foreground">
                     {model} · {settings.aspectRatio}
                   </p>
@@ -119,7 +122,7 @@ function JobTiles({ job }: { job: Job }) {
     <li key={output.url} style={style} className={cn(tileClass, "group")}>
       <button
         type="button"
-        aria-label="Open image"
+        aria-label={t("Open image")}
         onClick={() => setViewing(index)}
         className="size-full cursor-zoom-in outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
       >
@@ -139,7 +142,7 @@ function JobTiles({ job }: { job: Job }) {
       <div className="absolute top-2.5 right-2.5 flex gap-1.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
         <a
           href={`${output.url}&download`}
-          aria-label="Download"
+          aria-label={t("Download")}
           className={cn(
             buttonVariants({ variant: "secondary", size: "icon" }),
             "rounded-md bg-background/60"
@@ -155,6 +158,7 @@ function JobTiles({ job }: { job: Job }) {
 
 /** Create Image: the organization's images, with the prompt bar over them. */
 export function ImageStudio() {
+  const t = useT()
   const jobs = useJobs("image")
   const [prompt, setPrompt] = useState("")
   const [modelId, setModelId] = useState(IMAGE_MODELS[0].id)
@@ -180,11 +184,10 @@ export function ImageStudio() {
         <Empty className="flex-1 pb-64 sm:pb-48">
           <EmptyHeader>
             <EmptyTitle className="font-heading text-2xl font-bold uppercase">
-              Start creating images
+              {t("Start creating images")}
             </EmptyTitle>
             <EmptyDescription>
-              Describe a scene, character, mood or style. Add a reference image
-              to edit it instead.
+              {t("Describe a scene, character, mood or style. Add a reference image to edit it instead.")}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -207,7 +210,7 @@ export function ImageStudio() {
               <UploadSlot
                 key={reference.key}
                 kind="image"
-                label="Reference"
+                label={t("Reference")}
                 value={reference}
                 onChange={() =>
                   setReferences(references.filter((_, at) => at !== index))
@@ -233,16 +236,16 @@ export function ImageStudio() {
               onChange={(event) => setPrompt(event.target.value)}
               placeholder={
                 attached.length > 0
-                  ? "Describe how to change the reference"
-                  : "Describe the scene you imagine"
+                  ? t("Describe how to change the reference")
+                  : t("Describe the scene you imagine")
               }
-              aria-label="Prompt"
+              aria-label={t("Prompt")}
               className="max-h-32 min-h-16 flex-1 resize-none border-0 bg-transparent px-0 py-1 text-sm/5.25 shadow-none placeholder:text-faint focus-visible:ring-0 md:text-sm/5.25 dark:bg-transparent"
             />
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <OptionSelect
-              label="Model"
+              label={t("Model")}
               value={model.id}
               onValueChange={setModelId}
               options={IMAGE_MODELS.map((candidate) => ({
@@ -254,7 +257,7 @@ export function ImageStudio() {
               className="w-auto gap-2 rounded-[9px] border-transparent text-xs data-[size=default]:h-8 dark:bg-secondary"
             />
             <OptionSelect
-              label="Aspect ratio"
+              label={t("Aspect ratio")}
               value={aspectRatio}
               onValueChange={setAspectRatio}
               options={IMAGE_ASPECT_RATIOS.map((value) => ({ value, label: value }))}
@@ -264,7 +267,7 @@ export function ImageStudio() {
               <Button
                 variant="ghost"
                 size="icon-xs"
-                aria-label="Fewer images"
+                aria-label={t("Fewer images")}
                 disabled={count <= 1}
                 onClick={() => setCount(count - 1)}
               >
@@ -276,7 +279,7 @@ export function ImageStudio() {
               <Button
                 variant="ghost"
                 size="icon-xs"
-                aria-label="More images"
+                aria-label={t("More images")}
                 disabled={count >= IMAGE_MAX_COUNT}
                 onClick={() => setCount(count + 1)}
               >
@@ -284,7 +287,7 @@ export function ImageStudio() {
               </Button>
             </div>
             {model.maxReferences === 0 && (
-              <p className="text-xs text-faint">This model works from a prompt only</p>
+              <p className="text-xs text-faint">{t("This model works from a prompt only")}</p>
             )}
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useSyncExternalStore } from "react"
-import { useAuth } from "@clerk/nextjs"
+import { useStudioSession } from "@/components/studio-session"
 import * as Sentry from "@sentry/nextjs"
 
 import { refreshCredits } from "@/lib/credits-store"
@@ -55,7 +55,7 @@ export function settleJobs(kind: GenerationKind) {
 
 /** The active organization's generations of one kind, newest first. */
 export function useJobs(kind: GenerationKind) {
-  const { orgId } = useAuth()
+  const { orgId } = useStudioSession()
 
   useEffect(() => {
     if (orgId) {

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { Suspense } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -13,10 +14,11 @@ const tabs = [
 ]
 
 function Tabs({ pathname }: { pathname?: string }) {
+  const t = useT()
   const editing = pathname?.startsWith("/video/edit")
 
   return (
-    <nav aria-label="Video tools" className="flex shrink-0 gap-5 border-b">
+    <nav aria-label={t("Video tools")} className="flex shrink-0 gap-5 border-b">
       {tabs.map((tab) => {
         const active =
           pathname !== undefined && (tab.href === "/video/edit") === editing
@@ -28,7 +30,7 @@ function Tabs({ pathname }: { pathname?: string }) {
             aria-current={active ? "page" : undefined}
             className={tabClass}
           >
-            {tab.label}
+            {t(tab.label)}
           </Link>
         )
       })}

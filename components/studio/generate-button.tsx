@@ -1,8 +1,10 @@
 "use client"
 
+import { useT } from "@/components/language"
+import { preview } from "@/lib/preview"
 import { useState } from "react"
 import Link from "next/link"
-import { useAuth, useClerk } from "@clerk/nextjs"
+import { useStudioSession } from "@/components/studio-session"
 import * as Sentry from "@sentry/nextjs"
 import { SparkleIcon } from "lucide-react"
 
@@ -39,8 +41,8 @@ export function GenerateButton({
   inline = false,
   className,
 }: GenerateButtonProps) {
-  const clerk = useClerk()
-  const { isLoaded, isSignedIn } = useAuth()
+  const t = useT()
+  const { isLoaded, isSignedIn, openSignIn } = useStudioSession()
   const balance = useCredits()
   const [starting, setStarting] = useState(false)
   const [error, setError] = useState<StartError | null>(null)
@@ -50,8 +52,8 @@ export function GenerateButton({
 
   async function generate() {
     if (!settings) return
-    if (!isSignedIn) {
-      clerk.openSignIn()
+    if (!isSignedIn && !preview) {
+      openSignIn()
       return
     }
 
@@ -80,9 +82,10 @@ export function GenerateButton({
   return (
     <div className={cn("flex shrink-0 flex-col gap-2", tall && "sm:w-37.5", className)}>
       <Button
+        title={preview ? t("Connect services to generate") : undefined}
         onClick={generate}
         // Until Clerk loads there is no telling whether to sign in or generate.
-        disabled={!isLoaded || starting || !settings}
+        disabled={preview || !isLoaded || starting || !settings}
         className={cn(
           "mb-0.75 shrink-0 text-[15px] font-semibold shadow-[0_3px_0_var(--color-primary-shadow)]",
           tall
@@ -93,36 +96,36 @@ export function GenerateButton({
         {starting ? (
           <>
             <Spinner data-icon="inline-start" />
-            Starting
+            {t("Starting")}
           </>
         ) : (
-          "Generate"
+          preview ? t("Local preview") : t("Generate")
         )}
         {cost !== undefined && (
           <span className={cn("flex items-center gap-1", tall && "text-[13px]")}>
             <SparkleIcon data-icon="inline-start" className="fill-current" />
-            {tall ? formatCredits(cost) : cost.toLocaleString()}
+            {tall ? formatCredits(cost, t.locale) : cost.toLocaleString()}
           </span>
         )}
       </Button>
 
       {needsCredits ? (
         <p role="alert" className="text-xs/4.5 text-muted-foreground">
-          Not enough credits.{" "}
+          {t("Not enough credits.")}{" "}
           <Link href="/pricing" className="font-semibold text-primary">
-            Add credits
+            {t("Add credits")}
           </Link>
         </p>
       ) : error ? (
         <p role="alert" className="text-xs/4.5 text-destructive">
-          {error.message}
+          {t(error.message)}
         </p>
       ) : (
         !tall &&
         !inline &&
         balance !== null && (
           <p className="text-center text-xs/4.5 text-muted-foreground">
-            {balance.toLocaleString()} credits left
+            {balance.toLocaleString()} {t("credits left")}
           </p>
         )
       )}

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { CheckIcon, SparkleIcon } from "lucide-react"
@@ -46,6 +47,7 @@ function gradient(voice: LipsyncVoice) {
  * under it, Generate at the side.
  */
 export function LipsyncStudio() {
+  const t = useT()
   const router = useRouter()
   const [portrait, setPortrait] = useState<Upload | null>(null)
   const [script, setScript] = useState("")
@@ -89,10 +91,10 @@ export function LipsyncStudio() {
     <>
       <div className="flex flex-col items-center gap-4 pt-4 lg:pt-6">
         <p className="text-[13px]/4 font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-          Lipsync Studio
+          {t("Lipsync Studio")}
         </p>
         <h1 className="max-w-190 text-center font-heading text-[30px]/8.5 font-bold tracking-[-0.02em] uppercase sm:text-[44px]/12 xl:text-[56px]/14.5">
-          Make any portrait <span className="text-primary">talk</span>
+          {t("Make any portrait")} <span className="text-primary">{t("talk")}</span>
         </h1>
       </div>
 
@@ -101,7 +103,7 @@ export function LipsyncStudio() {
           <div className="flex items-start gap-3">
             <UploadSlot
               kind="image"
-              label="Portrait"
+              label={t("Portrait")}
               value={portrait}
               onChange={setPortrait}
               className="size-16 shrink-0 gap-1 p-0 text-[10px] [&>span:first-of-type]:size-6"
@@ -109,8 +111,8 @@ export function LipsyncStudio() {
             <ComposerPrompt
               value={script}
               onChange={(event) => setScript(event.target.value)}
-              placeholder="Type what they should say"
-              aria-label="Script"
+              placeholder={t("Type what they should say")}
+              aria-label={t("Script")}
             />
             <span
               className={cn(
@@ -123,12 +125,12 @@ export function LipsyncStudio() {
           </div>
           {tooLong && (
             <p role="alert" className="text-xs/4 text-destructive">
-              Too long for a {duration}s clip. Shorten the line or add seconds.
+              {t("Too long for a")} {duration}{t("s clip. Shorten the line or add seconds.")}
             </p>
           )}
           <div className="flex flex-wrap items-center gap-1.5">
             <OptionSelect
-              label="Model"
+              label={t("Model")}
               value={model.id}
               onValueChange={changeModel}
               options={LIPSYNC_MODELS.map((candidate) => ({
@@ -146,19 +148,19 @@ export function LipsyncStudio() {
               className={pillSelectClass}
             />
             <OptionSelect
-              label="Delivery"
+              label={t("Delivery")}
               value={delivery}
               onValueChange={setDelivery}
               options={LIPSYNC_DELIVERIES.map((choice) => ({
                 value: choice.id,
-                label: `${choice.name} delivery`,
+                label: choice.name,
               }))}
               className={pillSelectClass}
             />
             {/* A model that follows the portrait's shape has no ratio to pick. */}
             {!model.adaptiveRatio && (
               <OptionSelect
-                label="Aspect ratio"
+                label={t("Aspect ratio")}
                 value={aspectRatio}
                 onValueChange={setAspectRatio}
                 options={model.aspectRatios.map((value) => ({ value, label: value }))}
@@ -166,19 +168,19 @@ export function LipsyncStudio() {
               />
             )}
             <OptionSelect
-              label="Resolution"
+              label={t("Resolution")}
               value={resolution}
               onValueChange={setResolution}
               options={model.resolutions.map((value) => ({ value, label: value }))}
               className={pillSelectClass}
             />
             <OptionSelect
-              label="Duration"
+              label={t("Duration")}
               value={duration}
               onValueChange={setDuration}
               options={lipsyncDurations(model).map((value) => ({
                 value,
-                label: `${value}s`,
+                label: `${value}${t("s")}`,
               }))}
               className={pillSelectClass}
             />
@@ -199,13 +201,13 @@ export function LipsyncStudio() {
       <section className="@container flex flex-col items-center gap-3.5">
         <h2 className="flex items-center gap-2 text-[15px]/5 font-semibold">
           <SparkleIcon aria-hidden="true" className="size-3.5 fill-primary text-primary" />
-          Pick a voice
+          {t("Pick a voice")}
         </h2>
         <ToggleGroup
           value={[voice.id]}
           onValueChange={([next]) => next && setVoiceId(next as string)}
           spacing={3}
-          aria-label="Voice"
+          aria-label={t("Voice")}
           className="grid w-full grid-cols-2 items-stretch @lg:grid-cols-3 @4xl:grid-cols-5"
         >
           {LIPSYNC_VOICES.map((candidate) => (
@@ -213,16 +215,16 @@ export function LipsyncStudio() {
               key={candidate.id}
               value={candidate.id}
               style={gradient(candidate)}
-              className="group/voice relative h-auto min-h-29 min-w-0 flex-col items-start justify-end gap-0.5 rounded-[14px] border-2 border-transparent p-3 text-left whitespace-normal text-white hover:text-white aria-pressed:border-primary aria-pressed:text-white"
+              className="group/voice relative h-auto min-h-29 min-w-0 flex-col items-start justify-end gap-0.5 rounded-[14px] border-2 border-transparent p-3 text-start whitespace-normal text-white hover:text-white aria-pressed:border-primary aria-pressed:text-white"
             >
               <span className="absolute top-2.5 right-2.5 hidden size-5.5 items-center justify-center rounded-full bg-primary text-primary-foreground group-aria-pressed/voice:flex">
                 <CheckIcon aria-hidden="true" className="size-3" strokeWidth={3.5} />
               </span>
               <span className="font-heading text-[15px]/4.5 font-bold uppercase">
-                {candidate.name}
+                {t(candidate.name)}
               </span>
               <span className="text-xs/4 font-normal text-white/80">
-                {candidate.tone}
+                {t(candidate.tone)}
               </span>
             </ToggleGroupItem>
           ))}

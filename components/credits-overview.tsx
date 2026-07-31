@@ -1,8 +1,9 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { useAuth } from "@clerk/nextjs"
+import { useStudioSession } from "@/components/studio-session"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -43,13 +44,14 @@ type Overview = {
 
 const ACTIONS = { grant: "Added", charge: "Spent", refund: "Refunded" }
 
-function formatAmount(amount: number) {
-  return `${amount < 0 ? "−" : "+"}${formatCredits(Math.abs(amount))}`
+function formatAmount(amount: number, locale: "ar" | "en") {
+  return `${amount < 0 ? "−" : "+"}${formatCredits(Math.abs(amount), locale)}`
 }
 
 /** The organization's balance, plan and ledger. */
 export function CreditsOverview() {
-  const { isLoaded, orgId } = useAuth()
+  const t = useT()
+  const { isLoaded, orgId } = useStudioSession()
   const [overview, setOverview] = useState<Overview | null>(null)
 
   useEffect(() => {
@@ -69,7 +71,7 @@ export function CreditsOverview() {
   if (isLoaded && !orgId) {
     return (
       <p className="text-sm text-muted-foreground">
-        Sign in and choose an organization to see its credits.
+        {t("Sign in and choose an organization to see its credits.")}
       </p>
     )
   }
@@ -83,12 +85,12 @@ export function CreditsOverview() {
       <div className="grid gap-3.5 sm:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardDescription>Credits left</CardDescription>
+            <CardDescription>{t("Credits left")}</CardDescription>
             <CardTitle className="flex items-baseline gap-2 font-heading text-[34px]/9 font-bold">
               {balance.toLocaleString()}
               {plan && (
                 <span className="font-sans text-[13px] font-normal text-muted-foreground">
-                  of {plan.credits.toLocaleString()} this period
+                  {t("of")} {plan.credits.toLocaleString()} {t("this period")}
                 </span>
               )}
             </CardTitle>
@@ -97,7 +99,7 @@ export function CreditsOverview() {
             <CardContent>
               <Progress
                 value={Math.min(100, (balance / plan.credits) * 100)}
-                aria-label="Credits left this period"
+                aria-label={t("Credits left this period")}
               />
             </CardContent>
           )}
@@ -105,44 +107,44 @@ export function CreditsOverview() {
 
         <Card>
           <CardHeader>
-            <CardDescription>Plan</CardDescription>
+            <CardDescription>{t("Plan")}</CardDescription>
             <CardTitle className="font-heading text-[34px]/9 font-bold uppercase">
-              {plan?.name ?? "Free"}
+              {plan?.name ?? t("Free")}
             </CardTitle>
             <CardAction>
               <Link
                 href="/pricing"
                 className={cn(buttonVariants({ size: "lg" }), "px-3.5 font-semibold")}
               >
-                {plan ? "Change plan" : "Choose a plan"}
+                {plan ? t("Change plan") : t("Choose a plan")}
               </Link>
             </CardAction>
           </CardHeader>
           <CardContent className="text-[13px] text-muted-foreground">
             {plan
-              ? `${plan.credits.toLocaleString()} credits added every month`
-              : "No credits included. Pick a plan to start generating."}
+              ? `${plan.credits.toLocaleString()} ${t("credits added every month")}`
+              : t("No credits included. Pick a plan to start generating.")}
           </CardContent>
         </Card>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Usage history</CardTitle>
+          <CardTitle>{t("Usage history")}</CardTitle>
         </CardHeader>
         <CardContent>
           {ledger.length === 0 ? (
             <p className="text-[13px] text-muted-foreground">
-              Nothing yet. Credits you add and spend are listed here.
+              {t("Nothing yet. Credits you add and spend are listed here.")}
             </p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Credits</TableHead>
-                  <TableHead>For</TableHead>
-                  <TableHead>Action</TableHead>
-                  <TableHead className="text-right">Date</TableHead>
+                  <TableHead>{t("Credits")}</TableHead>
+                  <TableHead>{t("For")}</TableHead>
+                  <TableHead>{t("Transaction")}</TableHead>
+                  <TableHead className="text-right">{t("Date")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -154,14 +156,14 @@ export function CreditsOverview() {
                         entry.type !== "charge" && "text-primary"
                       )}
                     >
-                      {formatAmount(entry.amount)}
+                      {formatAmount(entry.amount, t.locale)}
                     </TableCell>
-                    <TableCell>{entry.description}</TableCell>
+                    <TableCell>{entry.description.split(" · ").map(t).join(" · ")}</TableCell>
                     <TableCell className="text-soft">
-                      {ACTIONS[entry.type]}
+                      {t(ACTIONS[entry.type])}
                     </TableCell>
                     <TableCell className="text-right text-muted-foreground">
-                      {formatTimestamp(entry.createdAt)}
+                      {formatTimestamp(entry.createdAt, t.locale)}
                     </TableCell>
                   </TableRow>
                 ))}

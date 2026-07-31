@@ -1,3 +1,6 @@
+import { getTranslator } from "@/lib/i18n/server"
+import { LanguageSwitch } from "@/components/language"
+import { preview } from "@/lib/preview"
 import { Suspense } from "react"
 import Link from "next/link"
 import {
@@ -16,9 +19,17 @@ import { cn } from "@/lib/utils"
  * Sign-in for visitors; credits, plans, organization and account for
  * members. Shared by the top navbar and the studio shell, which has none.
  */
-export function AccountActions() {
+export async function AccountActions() {
+  const t = await getTranslator()
+  if (preview) return (
+    <>
+      <LanguageSwitch />
+      <span className="text-xs text-muted-foreground">{t("Local preview")}</span>
+    </>
+  )
   return (
     <>
+      <LanguageSwitch />
       {/* Auth state is read from the request, so it streams in. */}
       <Suspense>
         <Show when="signed-out">
@@ -29,16 +40,16 @@ export function AccountActions() {
               "px-3.5 font-semibold",
             )}
           >
-            Pricing
+            {t("Pricing")}
           </Link>
           <SignInButton>
             <Button variant="ghost" size="lg" className="px-3.5 font-semibold">
-              Sign in
+              {t("Sign in")}
             </Button>
           </SignInButton>
           <SignUpButton>
             <Button size="lg" className="px-3.5 font-semibold">
-              Sign up
+              {t("Sign up")}
             </Button>
           </SignUpButton>
         </Show>
@@ -51,7 +62,7 @@ export function AccountActions() {
               "px-3.5 text-[13px] font-semibold max-sm:hidden",
             )}
           >
-            Upgrade
+            {t("Upgrade")}
           </Link>
           <OrganizationSwitcher
             hidePersonal

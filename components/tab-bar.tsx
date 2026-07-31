@@ -1,3 +1,6 @@
+"use client"
+
+import { useT } from "@/components/language"
 import {
   AudioLinesIcon,
   ClapperboardIcon,
@@ -19,9 +22,10 @@ const tabs: { href: string; label: string; icon: LucideIcon; exact?: boolean }[]
 
 /** The main navigation on phones, where the top bar has no room for it. */
 export function TabBar() {
+  const t = useT()
   return (
     <nav
-      aria-label="Main"
+      aria-label={t("Main")}
       className="flex h-16 shrink-0 gap-1 border-t bg-background px-2 py-1.5 md:hidden"
     >
       {tabs.map((tab) => (
@@ -32,7 +36,7 @@ export function TabBar() {
           className="flex flex-1 flex-col items-center justify-center gap-1 rounded-[12px] text-[11px]/3.5 font-medium text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-active:bg-secondary data-active:font-semibold data-active:text-foreground"
         >
           <tab.icon aria-hidden="true" className="size-5" />
-          {tab.label}
+          {t(tab.label)}
         </NavLink>
       ))}
     </nav>

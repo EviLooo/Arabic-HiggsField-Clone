@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import { CheckIcon, DownloadIcon, PlayIcon, TriangleAlertIcon } from "lucide-react"
 
@@ -24,16 +25,17 @@ import { cn } from "@/lib/utils"
 const frameClass =
   "relative flex h-122 min-w-0 flex-1 flex-col max-sm:h-72 max-sm:flex-none items-center justify-center gap-7 overflow-clip rounded-xl border bg-card"
 
-function FailedFrame({ message }: { message?: string }) {
+function FailedFrame() {
+  const t = useT()
   return (
     <div className={cn(frameClass, "gap-4.5 px-8 text-center")}>
       <TriangleAlertIcon aria-hidden="true" className="size-9 text-destructive" />
       <div className="flex flex-col items-center gap-1.5">
         <p className="font-heading text-lg/5.5 font-bold tracking-[-0.01em] uppercase">
-          Generation failed
+          {t("Generation failed")}
         </p>
         <p className="max-w-md text-[13px]/4.75 text-muted-foreground">
-          {message} Your credits were refunded.
+          {t("Generation failed")} {t("Your credits were refunded.")}
         </p>
       </div>
     </div>
@@ -42,6 +44,7 @@ function FailedFrame({ message }: { message?: string }) {
 
 /** The edit workflow's steps, with the ones already done checked off. */
 function Steps({ current }: { current?: string }) {
+  const t = useT()
   const active = Math.max(0, EDIT_STEPS.indexOf(current as (typeof EDIT_STEPS)[number]))
 
   return (
@@ -68,7 +71,7 @@ function Steps({ current }: { current?: string }) {
             {index < active && <CheckIcon aria-hidden="true" className="size-3" strokeWidth={3.5} />}
             {index === active && <span className="size-2 rounded-full bg-primary" />}
           </span>
-          {step}
+          {t(step)}
         </li>
       ))}
     </ol>
@@ -76,6 +79,7 @@ function Steps({ current }: { current?: string }) {
 }
 
 function PendingFrame({ job }: { job: Job }) {
+  const t = useT()
   const settings = job.settings
 
   return (
@@ -84,7 +88,7 @@ function PendingFrame({ job }: { job: Job }) {
         lost ? (
           <div className={cn(frameClass, "px-8 text-center")}>
             <p className="max-w-md text-[13px]/4.75 text-muted-foreground">
-              Lost the connection to this generation. Reload to check on it again.
+              {t("Lost the connection to this generation. Reload to check on it again.")}
             </p>
           </div>
         ) : (
@@ -96,12 +100,12 @@ function PendingFrame({ job }: { job: Job }) {
               <p className="font-heading text-lg/5.5 font-bold tracking-[-0.01em] uppercase">
                 {settings.kind === "video-edit"
                   ? settings.mode === "motion"
-                    ? "Transferring the motion"
-                    : "Swapping the element"
-                  : (step ?? "Starting")}
+                    ? t("Transferring the motion")
+                    : t("Swapping the element")
+                  : t(step ?? "Starting")}
               </p>
               <p className="text-[13px]/4 text-muted-foreground">
-                This takes a few minutes. You can keep creating.
+                {t("This takes a few minutes. You can keep creating.")}
               </p>
             </div>
             {settings.kind === "video-edit" && <Steps current={step} />}
@@ -113,6 +117,7 @@ function PendingFrame({ job }: { job: Job }) {
 }
 
 function JobFrame({ job }: { job: Job }) {
+  const t = useT()
   const [viewing, setViewing] = useState<number | null>(null)
   const output = job.outputs[0]
 
@@ -121,7 +126,7 @@ function JobFrame({ job }: { job: Job }) {
       <div className={cn(frameClass, "group bg-black")}>
         <button
           type="button"
-          aria-label="Open video"
+          aria-label={t("Open video")}
           onClick={() => setViewing(0)}
           className="absolute inset-0 flex items-center justify-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
         >
@@ -142,7 +147,7 @@ function JobFrame({ job }: { job: Job }) {
         <MediaViewer job={job} index={viewing} onIndexChange={setViewing} />
         <a
           href={`${output.url}&download`}
-          aria-label="Download"
+          aria-label={t("Download")}
           className={cn(
             buttonVariants({ variant: "secondary", size: "icon" }),
             "absolute top-3 right-3 rounded-md bg-background/60"
@@ -154,7 +159,7 @@ function JobFrame({ job }: { job: Job }) {
     )
   }
 
-  if (job.status === "error") return <FailedFrame message={job.error} />
+  if (job.status === "error") return <FailedFrame />
 
   return <PendingFrame job={job} />
 }
@@ -185,6 +190,7 @@ function describe(job: Job) {
 
 /** The organization's videos of one kind, newest first. */
 export function JobFeed({ kind }: { kind: "video" | "video-edit" }) {
+  const t = useT()
   const jobs = useJobs(kind)
 
   if (jobs.length === 0) {
@@ -192,12 +198,12 @@ export function JobFeed({ kind }: { kind: "video" | "video-edit" }) {
       <Empty className="flex-1">
         <EmptyHeader>
           <EmptyTitle className="font-heading font-bold uppercase">
-            Nothing here yet
+            {t("Nothing here yet")}
           </EmptyTitle>
           <EmptyDescription>
             {kind === "video"
-              ? "Videos your organization generates show up here."
-              : "Clips your organization edits show up here."}
+              ? t("Videos your organization generates show up here.")
+              : t("Clips your organization edits show up here.")}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>

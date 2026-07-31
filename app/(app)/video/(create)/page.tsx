@@ -1,3 +1,4 @@
+import { getTranslator } from "@/lib/i18n/server"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { PlayIcon } from "lucide-react"
@@ -6,9 +7,12 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { PanelHeader, PanelTabs } from "@/components/video/panel"
 import { VIDEO_MODELS } from "@/lib/catalog"
 
-export const metadata: Metadata = { title: "Create video" }
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslator()
+  return { title: t("Create video") }
+}
 
-function Step({
+async function Step({
   title,
   description,
   children,
@@ -17,18 +21,20 @@ function Step({
   description: string
   children: React.ReactNode
 }) {
+  const t = await getTranslator()
   return (
     <li className="flex min-w-0 flex-col gap-4">
       {children}
       <div className="flex flex-col gap-2">
-        <h2 className="font-heading text-base/5 font-bold uppercase">{title}</h2>
-        <p className="text-[13px]/4.75 text-muted-foreground">{description}</p>
+        <h2 className="font-heading text-base/5 font-bold uppercase">{t(title)}</h2>
+        <p className="text-[13px]/4.75 text-muted-foreground">{t(description)}</p>
       </div>
     </li>
   )
 }
 
-export default function CreateVideoPage() {
+export default async function CreateVideoPage() {
+  const t = await getTranslator()
   return (
     <>
       <PanelHeader>
@@ -38,28 +44,27 @@ export default function CreateVideoPage() {
         <div className="flex flex-col gap-9 px-5 pt-8 pb-8 xl:px-12 xl:pt-18 xl:pb-12">
           <div className="flex flex-col gap-2.5">
             <h1 className="font-heading text-[28px]/8 font-bold sm:text-[40px]/11 tracking-[-0.02em] uppercase">
-              Make videos in one click
+              {t("Make videos in one click")}
             </h1>
             <p className="text-sm/5 text-muted-foreground">
-              Camera presets for every move, {VIDEO_MODELS.length} video models,
-              and start and end frames when you need control.
+              {t("Camera presets for every move,")} {VIDEO_MODELS.length} {t("video models, and start and end frames when you need control.")}
             </p>
           </div>
 
           <ol className="grid gap-6 xl:grid-cols-3">
             <Step
-              title="Add image"
-              description="Pin the first and last frame, or skip it and describe the shot"
+              title={t("Add image")}
+              description={t("Pin the first and last frame, or skip it and describe the shot")}
             >
               <div
                 aria-hidden="true"
                 className="relative flex h-59 flex-col items-center justify-center gap-2.5 overflow-clip rounded-[16px] border border-dashed border-white/16 bg-card"
               >
                 <span className="font-heading text-base/5 font-bold uppercase">
-                  Add a frame
+                  {t("Add a frame")}
                 </span>
                 <span className="text-xs/4 text-muted-foreground">
-                  or start from a prompt alone
+                  {t("or start from a prompt alone")}
                 </span>
                 <Image
                   src="/art/explore/frame.jpg"
@@ -72,8 +77,8 @@ export default function CreateVideoPage() {
             </Step>
 
             <Step
-              title="Choose preset"
-              description="Pick a camera move, or keep General for full control"
+              title={t("Choose preset")}
+              description={t("Pick a camera move, or keep General for full control")}
             >
               <div
                 aria-hidden="true"
@@ -104,8 +109,8 @@ export default function CreateVideoPage() {
             </Step>
 
             <Step
-              title="Get video"
-              description="Generate uses your organization's credits; the cost shows on the button"
+              title={t("Get video")}
+              description={t("Generate uses your organization's credits; the cost shows on the button")}
             >
               <div
                 aria-hidden="true"

@@ -3,8 +3,7 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // The root document reads the locale cookie on each request.
   experimental: {
     // Reference clips go up to 100 MB; the default cuts bodies off at 10 MB.
     // proxy.ts holds every other route to 1 MB.

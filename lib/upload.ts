@@ -1,5 +1,7 @@
 "use client"
 
+import { preview } from "@/lib/preview"
+
 /** A file the member attached: where it was stored, and a local preview. */
 export type Upload = {
   key: string
@@ -35,6 +37,8 @@ export async function uploadFile(
       : undefined
     const problem = check?.(duration)
     if (problem) throw new Error(problem)
+
+    if (preview) return { key: previewUrl, previewUrl, name: file.name, duration }
 
     const body = new FormData()
     body.append("file", file)

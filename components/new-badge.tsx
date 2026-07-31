@@ -1,7 +1,11 @@
+"use client"
+
+import { useT } from "@/components/language"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
 export function NewBadge({ className }: { className?: string }) {
+  const t = useT()
   return (
     <Badge
       className={cn(
@@ -9,7 +13,7 @@ export function NewBadge({ className }: { className?: string }) {
         className
       )}
     >
-      NEW
+      {t("NEW")}
     </Badge>
   )
 }

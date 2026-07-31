@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import Image from "next/image"
 
@@ -52,13 +53,14 @@ function Step({
   hint: string
   children: React.ReactNode
 }) {
+  const t = useT()
   return (
     <section className="flex shrink-0 flex-col gap-2 rounded-xl border bg-card p-2.5">
       <div className="flex items-center justify-between text-xs/4">
         <h2 className="font-semibold">
-          {number} · {title}
+          {number} · {t(title)}
         </h2>
-        <span className="text-faint">{hint}</span>
+        <span className="text-faint">{t(hint)}</span>
       </div>
       {children}
     </section>
@@ -70,6 +72,7 @@ function Step({
  * objects to bring in, optionally describe the change, and generate.
  */
 export function EditRail() {
+  const t = useT()
   const [mode, setMode] = useState<EditMode>("motion")
   const [clip, setClip] = useState<Upload | null>(null)
   const [references, setReferences] = useState<Upload[]>([])
@@ -99,7 +102,7 @@ export function EditRail() {
         value={[mode]}
         onValueChange={([next]) => next && setMode(next as EditMode)}
         spacing={2}
-        aria-label="Mode"
+        aria-label={t("Mode")}
         className="w-full shrink-0"
       >
         {EDIT_MODES.map((candidate) => (
@@ -116,22 +119,22 @@ export function EditRail() {
               className="object-cover"
             />
             <span className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-b from-transparent to-background/90" />
-            <span className="relative">{candidate.name}</span>
+            <span className="relative">{t(candidate.name)}</span>
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
       <p className="shrink-0 text-xs/4.25 text-muted-foreground">
-        {activeMode.description}
+        {t(activeMode.description)}
       </p>
 
       <Step
         number={1}
-        title="Reference video"
-        hint={`${EDIT_CLIP_SECONDS.min}–${EDIT_CLIP_SECONDS.max} seconds`}
+        title={t("Reference video")}
+        hint={`${EDIT_CLIP_SECONDS.min}–${EDIT_CLIP_SECONDS.max} ${t("seconds")}`}
       >
         <UploadSlot
           kind="video"
-          label="Upload a clip"
+          label={t("Upload a clip")}
           value={clip}
           onChange={setClip}
           check={checkClip}
@@ -141,15 +144,15 @@ export function EditRail() {
 
       <Step
         number={2}
-        title="Characters and objects"
-        hint={`${references.length} of ${EDIT_MAX_REFERENCES}`}
+        title={t("Characters and objects")}
+        hint={`${references.length} ${t("of")} ${EDIT_MAX_REFERENCES}`}
       >
         <div className="flex gap-2">
           {references.map((reference, index) => (
             <UploadSlot
               key={reference.key}
               kind="image"
-              label="Image"
+              label={t("Image")}
               value={reference}
               onChange={() =>
                 setReferences(references.filter((_, at) => at !== index))
@@ -179,10 +182,10 @@ export function EditRail() {
           className="justify-between px-3 pt-3 text-xs/4"
         >
           <Label htmlFor="edit-prompt" className="text-xs/4 text-muted-foreground">
-            3 · Prompt
+            3 · {t("Prompt")}
           </Label>
           <span className="text-faint">
-            {references.length > 0 ? "Optional" : "Or add an image above"}
+            {references.length > 0 ? t("Optional") : t("Or add an image above")}
           </span>
         </InputGroupAddon>
         <InputGroupTextarea
@@ -191,8 +194,8 @@ export function EditRail() {
           onChange={(event) => setPrompt(event.target.value)}
           placeholder={
             mode === "motion"
-              ? "Describe the new cast, scene or look"
-              : "Say what to replace, and with what"
+              ? t("Describe the new cast, scene or look")
+              : t("Say what to replace, and with what")
           }
           className="px-3 py-1.5 text-sm/5.25 placeholder:text-faint md:text-sm/5.25"
         />
@@ -203,7 +206,7 @@ export function EditRail() {
         onValueChange={([next]) => next && setResolution(next as Resolution)}
         variant="outline"
         spacing={2}
-        aria-label="Quality"
+        aria-label={t("Quality")}
         className="w-full shrink-0"
       >
         {resolutions.map((value) => (

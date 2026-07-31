@@ -1,5 +1,7 @@
 "use client"
 
+import { DirectionProvider } from "@base-ui/react/direction-provider"
+import { useT } from "@/components/language"
 import { useEffect, useRef, useState } from "react"
 import {
   MaximizeIcon,
@@ -43,6 +45,7 @@ export function VideoPlayer({
   onRatio,
   className,
 }: VideoPlayerProps) {
+  const t = useT()
   const frame = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -88,6 +91,7 @@ export function VideoPlayer({
 
   return (
     <div
+      dir="ltr"
       ref={frame}
       data-paused={playing ? undefined : ""}
       className={cn(
@@ -127,21 +131,23 @@ export function VideoPlayer({
       )}
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 bg-linear-to-b from-transparent to-black/70 px-3.5 pt-7 pb-2.5 opacity-0 transition-opacity duration-200 group-focus-within/player:opacity-100 group-hover/player:opacity-100 group-data-paused/player:opacity-100">
+        <DirectionProvider direction="ltr">
         <Slider
           value={[time]}
           min={0}
           max={duration || 1}
           step={0.01}
-          aria-label="Seek"
+          aria-label={t("Seek")}
           onValueChange={(value) => seek(Array.isArray(value) ? value[0] : value)}
           className="**:data-[slot=slider-track]:bg-foreground/25"
         />
+        </DirectionProvider>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Button
               variant="ghost"
               size="icon-lg"
-              aria-label={playing ? "Pause" : "Play"}
+              aria-label={playing ? t("Pause") : t("Play")}
               onClick={toggle}
               className={controlClass}
             >
@@ -154,7 +160,7 @@ export function VideoPlayer({
             <Button
               variant="ghost"
               size="icon-lg"
-              aria-label={muted ? "Unmute" : "Mute"}
+              aria-label={muted ? t("Unmute") : t("Mute")}
               aria-pressed={muted}
               onClick={() => setMuted(!muted)}
               className={controlClass}
@@ -168,7 +174,7 @@ export function VideoPlayer({
           <Button
             variant="ghost"
             size="icon-lg"
-            aria-label={fullscreen ? "Exit full screen" : "Full screen"}
+            aria-label={fullscreen ? t("Exit full screen") : t("Full screen")}
             onClick={toggleFullscreen}
             className={controlClass}
           >

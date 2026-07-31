@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -40,6 +41,7 @@ function keep<T>(options: readonly T[], current: T) {
 
 /** The generation controls shared by every Create Video screen. */
 export function ControlRail() {
+  const t = useT()
   const router = useRouter()
   const preset = useSelectedPreset()
   const [prompt, setPrompt] = useState("")
@@ -93,9 +95,9 @@ export function ControlRail() {
         />
         <div className="absolute inset-0 bg-linear-to-r from-background/85 via-background/20 to-transparent" />
         <p className="relative font-heading text-lg/5.5 font-bold tracking-[-0.01em] text-primary uppercase">
-          {preset.name}
+          {t(preset.name)}
         </p>
-        <p className="relative text-xs/4.5 text-soft">Camera preset</p>
+        <p className="relative text-xs/4.5 text-soft">{t("Camera preset")}</p>
         <Link
           href="/video/presets"
           className={cn(
@@ -104,14 +106,14 @@ export function ControlRail() {
           )}
         >
           <PencilIcon data-icon="inline-start" />
-          Change
+          {t("Change")}
         </Link>
       </div>
 
       <div className="flex shrink-0 gap-2 rounded-xl border bg-card p-2">
         <UploadSlot
           kind="image"
-          label="Start frame"
+          label={t("Start frame")}
           optional
           value={startFrame}
           onChange={setStartFrame}
@@ -119,7 +121,7 @@ export function ControlRail() {
         />
         <UploadSlot
           kind="image"
-          label={takesEndFrame ? "End frame" : "Not on this model"}
+          label={takesEndFrame ? t("End frame") : t("Not on this model")}
           optional={takesEndFrame}
           // The last frame needs a first one, and a model that takes both.
           disabled={!takesEndFrame || !startFrame}
@@ -132,14 +134,14 @@ export function ControlRail() {
       <InputGroup className="min-h-42 shrink-0 rounded-xl">
         <InputGroupAddon align="block-start" className="px-3 pt-3">
           <Label htmlFor="prompt" className="text-xs/4 text-muted-foreground">
-            Prompt
+            {t("Prompt")}
           </Label>
         </InputGroupAddon>
         <InputGroupTextarea
           id="prompt"
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
-          placeholder="Describe your video, like “A woman walking through a neon-lit city”"
+          placeholder={t("Describe your video, like “A woman walking through a neon-lit city”")}
           className="px-3 py-1.5 text-sm/5.25 placeholder:text-faint md:text-sm/5.25"
         />
         <InputGroupAddon align="block-end" className="gap-1.5 px-3 pb-3">
@@ -147,28 +149,28 @@ export function ControlRail() {
             size="sm"
             pressed={enhance}
             onPressedChange={setEnhance}
-            aria-label="Enhance the prompt"
+            aria-label={t("Enhance the prompt")}
             className={cn(promptToggleClass, !enhance && "text-muted-foreground")}
           >
             <SparklesIcon className={cn(enhance && "fill-primary text-primary")} />
-            {enhance ? "Enhance on" : "Enhance off"}
+            {enhance ? t("Enhance on") : t("Enhance off")}
           </Toggle>
           <Toggle
             size="sm"
             pressed={audio}
             onPressedChange={setAudio}
-            aria-label="Generate audio"
+            aria-label={t("Generate audio")}
             className={cn(promptToggleClass, !audio && "text-muted-foreground")}
           >
             {audio ? <Volume1Icon /> : <VolumeXIcon />}
-            {audio ? "Audio on" : "Audio off"}
+            {audio ? t("Audio on") : t("Audio off")}
           </Toggle>
         </InputGroupAddon>
       </InputGroup>
 
       <OptionSelect
         stacked
-        label="Model"
+        label={t("Model")}
         value={model.id}
         onValueChange={changeModel}
         options={VIDEO_MODELS.map((candidate) => ({
@@ -187,19 +189,19 @@ export function ControlRail() {
 
       <div className="grid shrink-0 grid-cols-3 gap-2">
         <OptionSelect
-          label="Duration"
+          label={t("Duration")}
           value={duration}
           onValueChange={setDuration}
-          options={model.durations.map((value) => ({ value, label: `${value}s` }))}
+          options={model.durations.map((value) => ({ value, label: `${value}${t("s")}` }))}
         />
         <OptionSelect
-          label="Aspect ratio"
+          label={t("Aspect ratio")}
           value={aspectRatio}
           onValueChange={setAspectRatio}
           options={model.aspectRatios.map((value) => ({ value, label: value }))}
         />
         <OptionSelect
-          label="Resolution"
+          label={t("Resolution")}
           value={resolution}
           onValueChange={setResolution}
           options={model.resolutions.map((value) => ({ value, label: value }))}

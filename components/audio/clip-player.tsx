@@ -25,7 +25,7 @@ export function ClipPlayer({ src, label }: { src: string; label: string }) {
   const progress = duration > 0 ? (time / duration) * 100 : 0
 
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-4.5">
+    <div dir="ltr" className="flex min-w-0 flex-1 items-center gap-4.5">
       <audio
         ref={audio}
         src={src}

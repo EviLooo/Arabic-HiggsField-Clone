@@ -1,7 +1,9 @@
 "use client"
 
+import { useT } from "@/components/language"
+import { preview } from "@/lib/preview"
 import { useId, useState } from "react"
-import { useAuth, useClerk } from "@clerk/nextjs"
+import { useStudioSession } from "@/components/studio-session"
 import { PlusIcon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -38,9 +40,9 @@ export function UploadSlot({
   disabled = false,
   className,
 }: UploadSlotProps) {
+  const t = useT()
   const id = useId()
-  const clerk = useClerk()
-  const { isSignedIn } = useAuth()
+  const { isSignedIn, openSignIn } = useStudioSession()
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -52,7 +54,7 @@ export function UploadSlot({
     try {
       onChange(await uploadFile(file, check))
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "The upload failed.")
+      setError(cause instanceof Error ? cause.message : t("The upload failed."))
     } finally {
       setUploading(false)
       onUploadingChange?.(false)
@@ -106,9 +108,9 @@ export function UploadSlot({
       htmlFor={id}
       // Uploads belong to an organization, so visitors sign in first.
       onClick={(event) => {
-        if (!isSignedIn) {
+        if (!isSignedIn && !preview) {
           event.preventDefault()
-          clerk.openSignIn()
+          openSignIn()
         }
       }}
       className={cn(
@@ -130,13 +132,13 @@ export function UploadSlot({
       />
       {optional && (
         <span className="absolute top-1.5 right-2 text-[10px]/3 text-faint">
-          Optional
+          {t("Optional")}
         </span>
       )}
       <span className="flex size-8 items-center justify-center rounded-[9px] bg-raised text-soft">
         {uploading ? <Spinner /> : <PlusIcon aria-hidden="true" className="size-4" />}
       </span>
-      {error ? <span className="text-destructive">{error}</span> : label}
+      {error ? <span className="text-destructive">{t(error)}</span> : label}
     </label>
   )
 }

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -39,6 +40,7 @@ const slotClass =
  * cards, optionally brief it in the composer, and generate.
  */
 export function MarketingStudio() {
+  const t = useT()
   const router = useRouter()
   // Explore can open the studio with a format already picked.
   const [format, setFormat] = useState(
@@ -77,10 +79,10 @@ export function MarketingStudio() {
 
       <div className="relative flex flex-col items-center gap-4 pt-4 lg:pt-6">
         <p className="text-[13px]/4 font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-          Marketing Studio
+          {t("Marketing Studio")}
         </p>
         <h1 className="max-w-190 text-center font-heading text-[30px]/8.5 font-bold tracking-[-0.02em] uppercase sm:text-[44px]/12 xl:text-[56px]/14.5">
-          From product photo to video ad
+          {t("From product photo to video ad")}
         </h1>
       </div>
 
@@ -90,12 +92,12 @@ export function MarketingStudio() {
             value={brief}
             maxLength={2000}
             onChange={(event) => setBrief(event.target.value)}
-            placeholder="Describe what happens in the ad, or leave it to the format"
-            aria-label="Brief"
+            placeholder={t("Describe what happens in the ad, or leave it to the format")}
+            aria-label={t("Brief")}
           />
           <div className="flex flex-wrap items-center gap-1.5">
             <OptionSelect
-              label="Format"
+              label={t("Format")}
               value={format}
               onValueChange={setFormat}
               options={MARKETING_FORMATS.map((candidate) => ({
@@ -106,7 +108,7 @@ export function MarketingStudio() {
               className={pillSelectClass}
             />
             <OptionSelect
-              label="Aspect ratio"
+              label={t("Aspect ratio")}
               value={aspectRatio}
               onValueChange={setAspectRatio}
               options={MARKETING_ASPECT_RATIOS.map((value) => ({
@@ -116,7 +118,7 @@ export function MarketingStudio() {
               className={pillSelectClass}
             />
             <OptionSelect
-              label="Resolution"
+              label={t("Resolution")}
               value={resolution}
               onValueChange={setResolution}
               options={MARKETING_MODEL.resolutions.map((value) => ({
@@ -126,12 +128,12 @@ export function MarketingStudio() {
               className={pillSelectClass}
             />
             <OptionSelect
-              label="Duration"
+              label={t("Duration")}
               value={duration}
               onValueChange={setDuration}
               options={MARKETING_DURATIONS.map((value) => ({
                 value,
-                label: `${value}s`,
+                label: `${value}${t("s")}`,
               }))}
               className={pillSelectClass}
             />
@@ -143,7 +145,7 @@ export function MarketingStudio() {
             <UploadSlot
               key={product.key}
               kind="image"
-              label="Product"
+              label={t("Product")}
               value={product}
               onChange={() =>
                 setProducts((current) =>
@@ -158,7 +160,7 @@ export function MarketingStudio() {
               // A fresh slot after each upload.
               key={products.length}
               kind="image"
-              label={products.length === 0 ? "Product" : "Add photo"}
+              label={products.length === 0 ? t("Product") : t("Add photo")}
               value={null}
               // Appended to the list as it is when the upload lands, so a
               // photo removed in the meantime is not brought back.
@@ -193,21 +195,21 @@ export function MarketingStudio() {
             aria-hidden="true"
             className="size-3.5 fill-primary text-primary"
           />
-          Pick a format
+          {t("Pick a format")}
         </h2>
 
         <ToggleGroup
           value={[format]}
           onValueChange={([next]) => next && setFormat(next as string)}
           spacing={3}
-          aria-label="Format"
+          aria-label={t("Format")}
           className="grid w-full grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] items-stretch sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]"
         >
           {MARKETING_FORMATS.map((candidate, index) => (
             <ToggleGroupItem
               key={candidate.id}
               value={candidate.id}
-              className="group/format relative h-auto min-w-0 flex-col items-start justify-end overflow-clip rounded-xl border-2 border-transparent p-3 text-left whitespace-normal aspect-3/4 aria-pressed:border-primary"
+              className="group/format relative h-auto min-w-0 flex-col items-start justify-end overflow-clip rounded-xl border-2 border-transparent p-3 text-start whitespace-normal aspect-3/4 aria-pressed:border-primary"
             >
               <Image
                 src={formatImage(candidate.id)}
@@ -227,10 +229,10 @@ export function MarketingStudio() {
                 />
               </span>
               <span className="relative font-heading text-base/5 font-bold uppercase group-aria-pressed/format:text-primary">
-                {candidate.name}
+                {t(candidate.name)}
               </span>
               <span className="relative text-xs/4 font-normal text-soft">
-                {candidate.description}
+                {t(candidate.description)}
               </span>
             </ToggleGroupItem>
           ))}

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import Link from "next/link"
 import { SearchIcon, XIcon } from "lucide-react"
@@ -25,11 +26,12 @@ import { cn } from "@/lib/utils"
 
 /** Picks the camera preset for the next video. */
 export function PresetPicker() {
+  const t = useT()
   const selected = useSelectedPreset()
   const [query, setQuery] = useState("")
 
   const matches = presets.filter((preset) =>
-    preset.name.toLowerCase().includes(query.trim().toLowerCase())
+    t(preset.name).toLowerCase().includes(query.trim().toLowerCase())
   )
 
   return (
@@ -37,10 +39,10 @@ export function PresetPicker() {
       <PanelHeader className="h-15">
         <div className="flex min-w-0 items-baseline gap-2.5">
           <h1 className="font-heading text-lg/5.5 font-bold whitespace-nowrap uppercase">
-            Camera presets
+            {t("Camera presets")}
           </h1>
           <p className="truncate text-[13px] text-muted-foreground max-sm:hidden">
-            {presets.length} moves, on every model
+            {presets.length} {t("moves, on every model")}
           </p>
         </div>
         <div className="flex min-w-0 items-center gap-2">
@@ -51,8 +53,8 @@ export function PresetPicker() {
             <InputGroupInput
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search presets"
-              aria-label="Search presets"
+              placeholder={t("Search presets")}
+              aria-label={t("Search presets")}
             />
           </InputGroup>
           <Link
@@ -63,15 +65,15 @@ export function PresetPicker() {
             )}
           >
             <XIcon />
-            <span className="sr-only">Close preset picker</span>
+            <span className="sr-only">{t("Close preset picker")}</span>
           </Link>
         </div>
       </PanelHeader>
       {matches.length === 0 ? (
         <Empty className="flex-1">
           <EmptyHeader>
-            <EmptyTitle>No presets match “{query.trim()}”</EmptyTitle>
-            <EmptyDescription>Try a camera move, like orbit or zoom.</EmptyDescription>
+            <EmptyTitle>{t("No presets match “")}{query.trim()}”</EmptyTitle>
+            <EmptyDescription>{t("Try a camera move, like orbit or zoom.")}</EmptyDescription>
           </EmptyHeader>
         </Empty>
       ) : (

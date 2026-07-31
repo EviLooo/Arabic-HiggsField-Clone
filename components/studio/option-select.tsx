@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { SparkleIcon } from "lucide-react"
 
 import {
@@ -41,12 +42,13 @@ export function OptionSelect<T extends string | number>({
   stacked = false,
   className,
 }: OptionSelectProps<T>) {
+  const t = useT()
   // Options with a description render as two lines, with the price aside.
   const rich = options.some((option) => option.description)
 
   return (
     <Select
-      items={options}
+      items={options.map((option) => ({ value: option.value, label: t(option.label) }))}
       value={value}
       onValueChange={(next) => onValueChange(next as T)}
     >
@@ -63,7 +65,7 @@ export function OptionSelect<T extends string | number>({
         {stacked ? (
           <span className="flex flex-col items-start gap-0.5">
             <span className="text-[11px]/3.5 font-normal text-muted-foreground">
-              {label}
+              {t(label)}
             </span>
             <SelectValue className="text-sm/4.5" />
           </span>
@@ -87,15 +89,15 @@ export function OptionSelect<T extends string | number>({
               {rich ? (
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="flex items-center justify-between gap-3">
-                    <span className="truncate">{option.label}</span>
+                    <span className="truncate">{t(option.label)}</span>
                     {option.price && <OptionPrice price={option.price} />}
                   </span>
                   <span className="truncate text-xs font-normal text-muted-foreground">
-                    {option.description}
+                    {option.description && t(option.description)}
                   </span>
                 </span>
               ) : (
-                option.label
+                t(option.label)
               )}
             </SelectItem>
           ))}
@@ -106,12 +108,13 @@ export function OptionSelect<T extends string | number>({
 }
 
 function OptionPrice({ price }: { price: Price }) {
+  const t = useT()
   return (
     <span className="flex shrink-0 items-center gap-1 text-xs font-normal text-muted-foreground">
-      {price.prefix}
+      {price.prefix && t(price.prefix)}
       <SparkleIcon className="size-2.75 fill-foreground text-foreground" />
       <span className="font-semibold text-foreground">{price.credits}</span>
-      {price.suffix}
+      {price.suffix && t(price.suffix)}
     </span>
   )
 }

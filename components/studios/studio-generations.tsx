@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useState } from "react"
 import { DownloadIcon, PlayIcon, Trash2Icon, TriangleAlertIcon } from "lucide-react"
 
@@ -23,11 +24,12 @@ const cardClass =
   "group relative flex h-57.5 flex-col overflow-clip rounded-xl border bg-card"
 
 function RemoveButton({ job }: { job: Job }) {
+  const t = useT()
   return (
     <Button
       variant="secondary"
       size="icon"
-      aria-label="Remove"
+      aria-label={t("Remove")}
       onClick={() => removeJob(job.settings.kind, job.id)}
       className="absolute top-2.5 right-2.5 rounded-md bg-background/60"
     >
@@ -37,6 +39,7 @@ function RemoveButton({ job }: { job: Job }) {
 }
 
 function Card({ job }: { job: Job }) {
+  const t = useT()
   const [viewing, setViewing] = useState<number | null>(null)
   const output = job.outputs[0]
   const { title, specs } = isStudioSettings(job.settings)
@@ -48,7 +51,7 @@ function Card({ job }: { job: Job }) {
       <li className={cn(cardClass, "items-center justify-center gap-3 px-6 text-center")}>
         <TriangleAlertIcon aria-hidden="true" className="size-7 text-destructive" />
         <p className="line-clamp-4 text-[13px]/4.75 text-muted-foreground">
-          {job.error} Your credits were refunded.
+          {t("Generation failed")} {t("Your credits were refunded.")}
         </p>
         <RemoveButton job={job} />
       </li>
@@ -68,14 +71,14 @@ function Card({ job }: { job: Job }) {
                 {!lost && <Spinner className="size-9 text-primary" />}
                 <div className="flex flex-col items-center gap-1">
                   <p className="font-heading text-sm/4.5 font-bold uppercase">
-                    {lost ? "Lost the connection" : (step ?? "Starting")}
+                    {lost ? t("Lost the connection") : t(step ?? "Starting")}
                   </p>
                   <p className="text-xs/4 text-muted-foreground">
                     {lost
-                      ? "Reload to check on it again."
+                      ? t("Reload to check on it again.")
                       : steps && at >= 0
-                        ? `Step ${at + 1} of ${steps.length} · a few minutes`
-                        : "This takes a few minutes."}
+                        ? t.locale === "ar" ? `الخطوة ${at + 1} من ${steps.length} · بضع دقائق` : `Step ${at + 1} of ${steps.length} · a few minutes`
+                        : t("This takes a few minutes.")}
                   </p>
                 </div>
               </>
@@ -93,7 +96,7 @@ function Card({ job }: { job: Job }) {
         type="button"
         aria-label={`Open ${title}`}
         onClick={() => setViewing(0)}
-        className="absolute inset-0 flex flex-col justify-end gap-1.5 p-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+        className="absolute inset-0 flex flex-col justify-end gap-1.5 p-3 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
       >
         {/* The first frame as a still; the viewer does the playing. */}
         <video
@@ -109,15 +112,15 @@ function Card({ job }: { job: Job }) {
         <span className="absolute top-1/2 left-1/2 flex size-12 -translate-1/2 items-center justify-center rounded-full bg-background/55 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
           <PlayIcon className="size-4.5 translate-x-0.5 fill-current" />
         </span>
-        <span className="relative text-[13px]/4 font-semibold">{title}</span>
+        <span className="relative text-[13px]/4 font-semibold">{t(title)}</span>
         <span className="relative truncate text-[11px]/3.5 text-soft">
-          {specs.join(" · ")}
+          {specs.map(t).join(" · ")}
         </span>
       </button>
       <MediaViewer job={job} index={viewing} onIndexChange={setViewing} />
       <a
         href={`${output.url}&download`}
-        aria-label="Download"
+        aria-label={t("Download")}
         className={cn(
           buttonVariants({ variant: "secondary", size: "icon" }),
           "absolute top-2.5 right-2.5 rounded-md bg-background/60 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
@@ -143,21 +146,22 @@ export function StudioGenerations({
   unit: string
   empty: string
 }) {
+  const t = useT()
   const jobs = useJobs(kind)
 
   return (
     <section className="flex w-full flex-col gap-3">
       {title && (
         <div className="flex items-baseline gap-2.5">
-          <h2 className="font-heading text-lg/5.5 font-bold uppercase">{title}</h2>
+          <h2 className="font-heading text-lg/5.5 font-bold uppercase">{t(title)}</h2>
           <p className="text-[13px]/4 text-faint">
-            {jobs.length} {jobs.length === 1 ? unit : `${unit}s`}
+            {jobs.length} {t.locale === "ar" ? "" : jobs.length === 1 ? unit : `${unit}s`}
           </p>
         </div>
       )}
       {jobs.length === 0 ? (
         <p className="rounded-xl border border-dashed border-input px-4 py-10 text-center text-[13px]/4.75 text-muted-foreground">
-          {empty}
+          {t(empty)}
         </p>
       ) : (
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-3">

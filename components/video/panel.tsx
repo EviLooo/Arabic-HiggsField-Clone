@@ -1,3 +1,6 @@
+"use client"
+
+import { useT } from "@/components/language"
 import { BookOpenIcon, FolderIcon, PlusIcon } from "lucide-react"
 
 import { NavLink } from "@/components/nav-link"
@@ -43,11 +46,12 @@ const panelTabClass = cn(
 
 /** Switches the main panel between the history feed and the intro. */
 export function PanelTabs() {
+  const t = useT()
   return (
-    <nav aria-label="Video views" className="flex gap-1">
+    <nav aria-label={t("Video views")} className="flex gap-1">
       <NavLink href="/video/history" className={panelTabClass}>
         <FolderIcon data-icon="inline-start" />
-        History
+        {t("History")}
       </NavLink>
       {/* Below `lg` this tab leads back to the form, which sits above it. */}
       <NavLink
@@ -57,8 +61,8 @@ export function PanelTabs() {
       >
         <BookOpenIcon data-icon="inline-start" className="max-lg:hidden" />
         <PlusIcon data-icon="inline-start" className="lg:hidden" />
-        <span className="max-lg:hidden">How it works</span>
-        <span className="lg:hidden">Create</span>
+        <span className="max-lg:hidden">{t("How it works")}</span>
+        <span className="lg:hidden">{t("Create")}</span>
       </NavLink>
     </nav>
   )

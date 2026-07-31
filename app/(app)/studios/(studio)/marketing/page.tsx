@@ -1,8 +1,12 @@
+import { getTranslator } from "@/lib/i18n/server"
 import type { Metadata } from "next"
 
 import { MarketingStudio } from "@/components/studios/marketing-studio"
 
-export const metadata: Metadata = { title: "Marketing Studio" }
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslator()
+  return { title: t("Marketing Studio") }
+}
 
 export default function MarketingStudioPage() {
   return <MarketingStudio />
