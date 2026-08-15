@@ -1,3 +1,4 @@
+import { speechInstruction } from "@/lib/speech"
 import { AbortTaskRunError, task } from "@trigger.dev/sdk"
 
 import { RESOLUTIONS, getLipsyncModel } from "@/lib/catalog"
@@ -20,9 +21,9 @@ import {
 function direction(settings: LipsyncSettings) {
   const voice = findChoice(LIPSYNC_VOICES, settings.voice)!
   const delivery = findChoice(LIPSYNC_DELIVERIES, settings.delivery)!
-  const line = settings.prompt.replaceAll('"', "'")
+  const line = JSON.stringify(settings.prompt)
 
-  return `The person in the image looks into the camera and says, in ${voice.direction}, ${delivery.direction}: "${line}" Their lips match every word. Natural blinking, small head movements and a fitting expression. The face, clothing and background stay exactly as in the image. Locked-off camera, one take, no cuts, no captions, no music.`
+  return `${speechInstruction(settings.prompt, settings.accent)} The person in the image looks into the camera and says, in ${voice.direction}, ${delivery.direction}: ${line} Their lips match every word. Natural blinking, small head movements and a fitting expression. The face, clothing and background stay exactly as in the image. Locked-off camera, one take, no cuts, no captions, no music.`
 }
 
 /**

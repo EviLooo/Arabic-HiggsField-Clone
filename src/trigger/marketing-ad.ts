@@ -1,3 +1,4 @@
+import { checkedDirection, directionRules } from "@/lib/direction"
 import { generateText } from "ai"
 import { AbortTaskRunError, task } from "@trigger.dev/sdk"
 import { log } from "./log"
@@ -33,7 +34,7 @@ async function writeAd(
   try {
     const { text } = await generateText({
       model: DIRECTOR_MODEL,
-      instructions: `You direct a video model that makes ${settings.duration}-second product ads in ${settings.aspectRatio}. You are given photos of the product, the ad format and an optional brief. ${format.direction} Write one instruction of at most 120 words for the video model. Say what the product is and describe its shape, colours and label so it stays exactly as photographed (refer to the photos as "the reference image(s)"). Then describe the ad beat by beat, with sound, for this format. Do not invent claims, prices or on-screen text. Reply with the instruction only.`,
+      instructions: `You direct a video model that makes ${settings.duration}-second product ads in ${settings.aspectRatio}. You are given photos of the product, the ad format and an optional brief. ${format.direction} Write one instruction of at most 120 words for the video model. Say what the product is and describe its shape, colours and label so it stays exactly as photographed (refer to the photos as "the reference image(s)"). Then describe the ad beat by beat, with sound, for this format. Do not invent claims, prices or on-screen text. Reply with the instruction only.` + directionRules(settings.prompt),
       messages: [
         {
           role: "user",
@@ -52,9 +53,9 @@ async function writeAd(
         },
       ],
     })
-    return text.trim() || fallbackDirection(settings, format)
-  } catch (error) {
-    log.warn("Writing the ad failed, using the template", { error })
+    return checkedDirection(settings.prompt, text, fallbackDirection(settings, format))
+  } catch {
+    log.warn("Writing the ad failed, using the template")
     return fallbackDirection(settings, format)
   }
 }
@@ -81,7 +82,6 @@ export const marketingAdTask = task({
     reportStep(MARKETING_STEPS[0])
     const productUrls = await Promise.all(settings.products.map(referenceUrl))
     const direction = await writeAd(settings, format, productUrls)
-    log.info("Ad written", { direction })
 
     reportStep(MARKETING_STEPS[1])
     const video = await generateVideo({

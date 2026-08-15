@@ -1,3 +1,4 @@
+import { checkedDirection, directionRules } from "@/lib/direction"
 import { generateText } from "ai"
 import { AbortTaskRunError, task } from "@trigger.dev/sdk"
 import { log } from "./log"
@@ -50,12 +51,12 @@ async function writeShot(settings: CinemaSettings, directions: string[]) {
     const { text } = await generateText({
       model: DIRECTOR_MODEL,
       instructions:
-        "You are a cinematographer writing the prompt for a text-to-video model. You are given a scene and the rig chosen for it. Write one shot description of at most 110 words that stages the scene with exactly that rig: name the camera format, lens, focal length, aperture, camera movement and lighting that were chosen, and let the genre set pacing and mood. Decide yourself whatever was not chosen. Keep every detail of the scene. Reply with the shot description only.",
+        "You are a cinematographer writing the prompt for a text-to-video model. You are given a scene and the rig chosen for it. Write one shot description of at most 110 words that stages the scene with exactly that rig: name the camera format, lens, focal length, aperture, camera movement and lighting that were chosen, and let the genre set pacing and mood. Decide yourself whatever was not chosen. Keep every detail of the scene. Reply with the shot description only." + directionRules(settings.prompt),
       prompt: `Scene: ${settings.prompt}\n\nRig:\n${directions.map((line) => `- ${line}`).join("\n")}`,
     })
-    return text.trim() || fallback
-  } catch (error) {
-    log.warn("Writing the shot failed, using the scene as written", { error })
+    return checkedDirection(settings.prompt, text, fallback)
+  } catch {
+    log.warn("Writing the shot failed, using the scene as written")
     return fallback
   }
 }
@@ -79,7 +80,6 @@ export const cinemaShotTask = task({
 
     reportStep(CINEMA_STEPS[0])
     const text = await writeShot(settings, rig(settings))
-    log.info("Shot written", { text })
 
     reportStep(CINEMA_STEPS[1])
     const startFrame = settings.startFrame

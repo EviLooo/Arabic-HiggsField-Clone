@@ -348,5 +348,13 @@
   "Video ad": "إعلان فيديو",
   "Cinema shot": "لقطة سينمائية",
   "Voiceover": "تعليق صوتي",
-  "Use a clip between 4 and 30 seconds.": "اختر مقطعًا تتراوح مدته بين 4 و30 ثانية."
+  "Use a clip between 4 and 30 seconds.": "اختر مقطعًا تتراوح مدته بين 4 و30 ثانية.",
+  "Arabic": "العربية",
+  "Spoken language": "لغة النطق",
+  "English": "الإنجليزية",
+  "Modern Standard Arabic": "العربية الفصحى",
+  "Saudi Arabic": "السعودية",
+  "Egyptian Arabic": "المصرية",
+  "Accent (experimental)": "اللهجة (تجريبي)",
+  "Write in the chosen dialect. Accent matching is experimental.": "اكتب النص باللهجة المختارة. محاكاة اللهجة تجريبية."
 }

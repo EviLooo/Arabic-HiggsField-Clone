@@ -1,3 +1,4 @@
+import { checkedDirection, directionRules } from "@/lib/direction"
 import { generateText } from "ai"
 import { AbortTaskRunError, task } from "@trigger.dev/sdk"
 import { log } from "./log"
@@ -48,7 +49,7 @@ async function writeDirection(
   try {
     const { text } = await generateText({
       model: DIRECTOR_MODEL,
-      instructions: `You direct a video-to-video model. You are given a reference clip, optional reference images of characters or objects, and the user's request. ${BRIEFS[settings.mode]} Write one instruction of at most 120 words for the video model. Describe the clip's motion and camera concretely, say exactly what is replaced and by what (refer to the images as "the reference image(s)"), and what must stay. Reply with the instruction only.`,
+      instructions: `You direct a video-to-video model. You are given a reference clip, optional reference images of characters or objects, and the user's request. ${BRIEFS[settings.mode]} Write one instruction of at most 120 words for the video model. Describe the clip's motion and camera concretely, say exactly what is replaced and by what (refer to the images as "the reference image(s)"), and what must stay. Reply with the instruction only.` + directionRules(settings.prompt),
       messages: [
         {
           role: "user",
@@ -68,9 +69,9 @@ async function writeDirection(
         },
       ],
     })
-    return text.trim() || fallbackDirection(settings)
-  } catch (error) {
-    log.warn("Writing the direction failed, using the template", { error })
+    return checkedDirection(settings.prompt, text, fallbackDirection(settings))
+  } catch {
+    log.warn("Writing the direction failed, using the template")
     return fallbackDirection(settings)
   }
 }
@@ -103,7 +104,6 @@ export const editVideoTask = task({
 
     reportStep(EDIT_STEPS[1])
     const direction = await writeDirection(settings, clipUrl, referenceUrls)
-    log.info("Direction written", { direction })
 
     reportStep(EDIT_STEPS[2])
     const video = await generateVideo({

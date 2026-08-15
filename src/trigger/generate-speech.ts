@@ -26,6 +26,7 @@ export const generateSpeechTask = task({
     const { audio } = await generateSpeech({
       model: settings.model,
       text: settings.prompt,
+      language: settings.language === "auto" ? undefined : settings.language,
       voice: settings.voice,
     })
 

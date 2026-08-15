@@ -1,5 +1,6 @@
 "use client"
 
+import { accents, spokenLength, type Accent } from "@/lib/speech"
 import { useT } from "@/components/language"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
@@ -50,6 +51,7 @@ export function LipsyncStudio() {
   const t = useT()
   const router = useRouter()
   const [portrait, setPortrait] = useState<Upload | null>(null)
+  const [accent, setAccent] = useState<Accent>("auto")
   const [script, setScript] = useState("")
   const [voiceId, setVoiceId] = useState(LIPSYNC_VOICES[0].id)
   const [delivery, setDelivery] = useState(LIPSYNC_DELIVERIES[0].id)
@@ -62,7 +64,7 @@ export function LipsyncStudio() {
   const voice = findChoice(LIPSYNC_VOICES, voiceId)!
   const maxChars = lipsyncMaxChars(duration)
   const line = script.trim()
-  const tooLong = line.length > maxChars
+  const tooLong = spokenLength(line) > maxChars
 
   function changeModel(id: string) {
     const next = getLipsyncModel(id)!
@@ -77,6 +79,7 @@ export function LipsyncStudio() {
       ? {
           kind: "lipsync",
           prompt: line,
+          accent,
           portrait: portrait.key,
           model: model.id,
           voice: voice.id,
@@ -120,9 +123,12 @@ export function LipsyncStudio() {
                 tooLong && "text-destructive"
               )}
             >
-              {line.length} / {maxChars}
+              {spokenLength(line)} / {maxChars}
             </span>
           </div>
+          {accent !== "auto" && (
+            <p className="text-xs text-muted-foreground">{t("Write in the chosen dialect. Accent matching is experimental.")}</p>
+          )}
           {tooLong && (
             <p role="alert" className="text-xs/4 text-destructive">
               {t("Too long for a")} {duration}{t("s clip. Shorten the line or add seconds.")}
@@ -145,6 +151,13 @@ export function LipsyncStudio() {
                   ),
                 },
               }))}
+              className={pillSelectClass}
+            />
+            <OptionSelect
+              label={t("Accent (experimental)")}
+              value={accent}
+              onValueChange={setAccent}
+              options={accents.map(({ id, name }) => ({ value: id, label: name }))}
               className={pillSelectClass}
             />
             <OptionSelect

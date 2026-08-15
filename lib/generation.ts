@@ -1,3 +1,4 @@
+import { accents, speechLanguages, spokenLength, type Accent, type SpeechLanguage } from "@/lib/speech"
 import {
   CINEMA_MODEL,
   EDIT_CLIP_SECONDS,
@@ -89,6 +90,7 @@ export type ImageSettings = {
 }
 
 export type AudioSettings = {
+  language?: SpeechLanguage
   kind: "audio"
   /** The script to speak. */
   prompt: string
@@ -117,6 +119,7 @@ export type CinemaSettings = {
 
 /** Lipsync Studio: a portrait that speaks a line. */
 export type LipsyncSettings = {
+  accent?: Accent
   kind: "lipsync"
   /** The line to speak. */
   prompt: string
@@ -348,7 +351,9 @@ export function parseGenerationSettings(
       const voice = getVoice(String(input.voice))
       if (!prompt || !model || !voice) return null
 
-      return { kind: "audio", prompt, model: model.id, voice: voice.id }
+      const language = speechLanguages.find(item => item === (input.language ?? "auto"))
+      if (!language) return null
+      return { kind: "audio", language, prompt, model: model.id, voice: voice.id }
     }
 
     case "cinema": {
@@ -401,10 +406,12 @@ export function parseGenerationSettings(
       if (!model.aspectRatios.includes(aspectRatio as AspectRatio)) return null
       if (!model.resolutions.includes(resolution as Resolution)) return null
       // The line has to fit in the clip.
-      if (prompt.length > lipsyncMaxChars(duration as number)) return null
+      const accent = accents.find(item => item.id === (input.accent ?? "auto"))
+      if (!accent || spokenLength(prompt) > lipsyncMaxChars(duration as number)) return null
 
       return {
         kind: "lipsync",
+        accent: accent.id,
         prompt,
         portrait,
         model: model.id,

@@ -1,3 +1,4 @@
+import { checkedDirection, directionRules } from "@/lib/direction"
 import { generateText } from "ai"
 import { AbortTaskRunError, task } from "@trigger.dev/sdk"
 import { log } from "./log"
@@ -23,12 +24,12 @@ async function enhance(prompt: string) {
     const { text } = await generateText({
       model: DIRECTOR_MODEL,
       instructions:
-        "You write prompts for a text-to-video model. Rewrite the user's idea as one vivid paragraph of at most 90 words: subject, action, setting, light, lens and mood. Keep every detail the user gave. Do not add camera movement. Reply with the prompt only.",
+        "You write prompts for a text-to-video model. Rewrite the user's idea as one vivid paragraph of at most 90 words: subject, action, setting, light, lens and mood. Keep every detail the user gave. Do not add camera movement. Reply with the prompt only." + directionRules(prompt),
       prompt,
     })
-    return text.trim() || prompt
-  } catch (error) {
-    log.warn("Enhancing the prompt failed, using it as written", { error })
+    return checkedDirection(prompt, text, prompt)
+  } catch {
+    log.warn("Enhancing the prompt failed, using it as written")
     return prompt
   }
 }

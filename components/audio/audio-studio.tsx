@@ -1,5 +1,6 @@
 "use client"
 
+import { speechLanguages, type SpeechLanguage } from "@/lib/speech"
 import { useT } from "@/components/language"
 import { useState } from "react"
 import { DownloadIcon, Trash2Icon, TriangleAlertIcon } from "lucide-react"
@@ -146,6 +147,7 @@ function Clip({ job }: { job: Job }) {
 export function AudioStudio() {
   const t = useT()
   const jobs = useJobs("audio")
+  const [language, setLanguage] = useState<SpeechLanguage>("auto")
   const [script, setScript] = useState("")
   const [voice, setVoice] = useState(VOICES[0].id)
   const [modelId, setModelId] = useState(SPEECH_MODELS[0].id)
@@ -154,6 +156,7 @@ export function AudioStudio() {
   const settings: AudioSettings = {
     kind: "audio",
     prompt: script.trim(),
+    language,
     model: model.id,
     voice,
   }
@@ -189,6 +192,13 @@ export function AudioStudio() {
           </InputGroupAddon>
         </InputGroup>
 
+        <OptionSelect
+          stacked
+          label={t("Spoken language")}
+          value={language}
+          options={speechLanguages.map(value => ({ value, label: { auto: "Auto", ar: "Arabic", en: "English" }[value] }))}
+          onValueChange={setLanguage}
+        />
         <section className="flex shrink-0 flex-col gap-2 rounded-xl border bg-card p-2.5">
           <h2 className="text-xs/4 font-semibold">{t("Voice")}</h2>
           <ToggleGroup
