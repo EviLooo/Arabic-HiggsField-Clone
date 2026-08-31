@@ -1,3 +1,29 @@
+# Wahaj · Arabic edition
+
+## Local preview
+
+Run `npm ci`, then `npm run dev -- --hostname 127.0.0.1 --port 3041`. Open [the studio](http://127.0.0.1:3041/) and use **English** or **العربية** to switch language. Arabic is the default. The app stores the language in the studio-locale cookie. A language change preserves an open draft. A page reload does not save a draft.
+
+Without a Clerk publishable key, the development server previews the UI and serves no application API requests. Generation is disabled and reference files stay local. Production has no preview bypass.
+
+## Create a local ad
+
+Open [Marketing Studio](http://127.0.0.1:3041/studios/marketing) and choose **تحرير محلي** or **Local editor**. Select a photo or video up to 60 seconds, or use the included sample. The vertical 720 × 1280 export center-crops the source. Enter a headline, offer and call to action. Optional narration replaces any existing audio. Enter one caption per line. Lines get equal time slots, without automatic speech recognition. Scrub through the preview before exporting.
+
+Keep the tab visible during real-time recording. Export uses MediaRecorder in the browser, preferring MP4 with WebM as a fallback. Chrome on Windows is the tested target. Subtitle files use UTF-8 SRT. Local exports require no AI credits and do not enter organization history. To edit an existing generation, download it and choose the file here.
+
+## Verification
+
+Run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`. With the local preview running, use `npm run test:preview` for Playwright tests in Chrome. Set PREVIEW_URL for a different local port. These tests are designed for a credential-free development instance.
+
+## Live setup
+
+See the upstream instructions below for the required credentials and worker setup. Use your own Trigger.dev project reference in trigger.config.ts and your own Sentry project before deploying. No live model, accent, billing or account behavior has been verified in local preview. The speech language option requests provider support. The portrait studio uses separate video models, where accent selection is experimental. Test with fluent speakers before advertising dialect support.
+
+See [the layout brief](docs/arabic-design.md) for the Arabic interface. The original author and upstream repository are credited below. Skip the upstream clone command when working from this checkout.
+
+---
+
 <div align="center">
 
 <img src="docs/logo.svg" alt="Wahaj logo" width="104" height="104" />

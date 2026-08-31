@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/language"
 import { useRef, useState } from "react"
 import { PauseIcon, PlayIcon } from "lucide-react"
 
@@ -17,6 +18,7 @@ function format(seconds: number) {
 
 /** Plays one voiceover, with a bar track that doubles as the seek control. */
 export function ClipPlayer({ src, label }: { src: string; label: string }) {
+  const t = useT()
   const audio = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
@@ -38,7 +40,7 @@ export function ClipPlayer({ src, label }: { src: string; label: string }) {
       />
       <Button
         variant="secondary"
-        aria-label={playing ? `Pause ${label}` : `Play ${label}`}
+        aria-label={playing ? `${t("Pause")} ${label}` : `${t("Play")} ${label}`}
         onClick={() =>
           playing ? audio.current?.pause() : void audio.current?.play()
         }
@@ -67,7 +69,7 @@ export function ClipPlayer({ src, label }: { src: string; label: string }) {
           max={duration || 0}
           step={0.01}
           value={time}
-          aria-label={`Seek ${label}`}
+          aria-label={`${t("Seek")} ${label}`}
           onChange={(event) => {
             if (audio.current) audio.current.currentTime = Number(event.target.value)
           }}

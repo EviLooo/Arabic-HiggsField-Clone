@@ -94,7 +94,7 @@ function Card({ job }: { job: Job }) {
     <li className={cn(cardClass, "bg-black")}>
       <button
         type="button"
-        aria-label={`Open ${title}`}
+        aria-label={`${t("Open")} ${t(title)}`}
         onClick={() => setViewing(0)}
         className="absolute inset-0 flex flex-col justify-end gap-1.5 p-3 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
       >

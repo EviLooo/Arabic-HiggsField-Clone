@@ -93,7 +93,7 @@ export function UploadSlot({
         <Button
           variant="secondary"
           size="icon-xs"
-          aria-label={`Remove ${label.toLowerCase()}`}
+          aria-label={`${t("Remove")} ${label.toLowerCase()}`}
           onClick={() => onChange(null)}
           className="absolute top-1.5 right-1.5 bg-background/70"
         >

@@ -292,7 +292,7 @@ function StartFrame({
         }}
       />
       {uploading ? <Spinner /> : <PlusIcon aria-hidden="true" className="size-3.5" />}
-      {error ?? t("Start frame")}
+      {t(error ?? "Start frame")}
     </label>
   )
 }
