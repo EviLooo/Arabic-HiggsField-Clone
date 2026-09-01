@@ -5,12 +5,16 @@ test.use({ baseURL: process.env.PREVIEW_URL || "http://127.0.0.1:3041", channel:
 test("preview preserves a mixed Arabic draft and local file across a language switch", async ({ page }) => {
   await page.goto("/studios/marketing")
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+  await expect(page.locator("header img")).toHaveAttribute("alt", "وَهَج")
+  await expect(page).toHaveTitle(/وَهَج/)
   const draft = "عطر نُور NOOR 5 بسعر 149 ر.س."
   await page.locator("textarea").first().fill(draft)
   await page.locator('input[type="file"]').first().setInputFiles("public/art/studios/formats/product-shot.jpg")
   await expect(page.locator('img[src^="blob:"]')).toHaveCount(1)
   await page.getByRole("button", { name: "English" }).click()
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr")
+  await expect(page.locator("header img")).toHaveAttribute("alt", "Wahaj")
+  await expect(page).toHaveTitle(/Wahaj/)
   await expect(page.locator("textarea").first()).toHaveValue(draft)
   await expect(page.locator('img[src^="blob:"]')).toHaveCount(1)
   await page.reload()
@@ -46,11 +50,11 @@ test("edit Arabic copy and export playable vertical media and subtitles", async 
   await page.getByPlaceholder(/اكتب كل جملة/).fill("نُور\nعطرك المفضّل")
   const srt = page.waitForEvent("download")
   await page.getByRole("button", { name: "SRT" }).click()
-  expect((await srt).suggestedFilename()).toBe("studio.srt")
+  expect((await srt).suggestedFilename()).toBe("wahaj.srt")
   const video = page.waitForEvent("download", { timeout: 18000 })
   await page.getByRole("button", { name: "تصدير الفيديو" }).click()
   const file = await video
-  expect(file.suggestedFilename()).toMatch(/studio\.(mp4|webm)$/)
+  expect(file.suggestedFilename()).toMatch(/wahaj\.(mp4|webm)$/)
   const bytes = await (await import("node:fs/promises")).readFile(await file.path())
   const dimensions = await page.evaluate(async base64 => {
     const video = document.createElement("video")

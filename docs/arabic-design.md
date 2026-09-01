@@ -1,19 +1,19 @@
 # Arabic studio mockup
 
-Use the existing Explore composition in [the original overview](original-overview.jpg) with a mirrored reading order, dark panels, lime primary actions, IBM Plex Sans Arabic for Arabic and the original Latin faces for English. Preserve the product artwork and playback orientation. Use the existing shadcn controls.
+Use the existing Explore composition in [the original overview](original-overview.jpg) with a mirrored reading order, dark panels, apricot primary actions, IBM Plex Sans Arabic for Arabic and Alexandria for headings and Inter for English text. Preserve the product artwork and playback orientation. Use the existing shadcn controls.
 
 ## Desktop, viewed from left to right
 
 | Left edge | Center | Right edge |
 |---|---|---|
-| English · تسجيل الدخول | الاستوديوهات · الصوت · الصور · الفيديو | استكشف · Wahaj |
-| استوديو الإعلانات / مزامنة الشفاه | Three overlapping film stills | استوديو السينما · اختر زاوية التصوير. أطلق خيالك. |
+| English · تسجيل الدخول | الاستوديوهات · الصوت · الصور · الفيديو | استكشف · وَهَج |
+| استوديو الإعلانات / مزامنة الشفاه | Sunlit mountain still | استوديو السينما · من فكرة إلى مشهد |
 | الصوت | الصور · تعديل الفيديو | إنشاء فيديو |
 | عرض الكل | Choose a format by its artwork | أنشئ إعلانًا |
 
 ## Marketing
 
-Right sidebar for studio choice, home and history. Centered title «حوّل صورة منتجك إلى إعلان». Composer reads right to left, beginning with an auto-direction brief and format, duration, ratio and quality controls. Product uploads follow, with the lime credit action at the left. Place regional starters above the format grid. Keep the user's script separate from the generated visual direction.
+Right sidebar for studio choice, home and history. Centered title «حوّل صورة منتجك إلى إعلان». Composer reads right to left, beginning with an auto-direction brief and format, duration, ratio and quality controls. Product uploads follow, with the apricot credit action at the left. Place regional starters above the format grid. Keep the user's script separate from the generated visual direction.
 
 ## Mobile
 
@@ -21,7 +21,7 @@ Logo on the right, language and account opposite. Place stills above the headlin
 
 ## Local ad composition
 
-Under the marketing title use two segmented options, إنشاء بالذكاء الاصطناعي and تحرير محلي. Keep the original composer mounted when switching. The local editor pairs a vertical preview with a form for media, headline, offer, CTA, optional narration and timed subtitle lines. Use a centered safe area, white type over a dark gradient and the existing lime accent. At phone width stack preview and controls. Provide MP4 or WebM and SRT downloads. Label timing estimates, missing codec support and recording status explicitly.
+Under the marketing title use two segmented options, إنشاء بالذكاء الاصطناعي and تحرير محلي. Keep the original composer mounted when switching. The local editor pairs a vertical preview with a form for media, headline, offer, CTA, optional narration and timed subtitle lines. Use a centered safe area, white type over a dark gradient and the existing apricot accent. At phone width stack preview and controls. Provide MP4 or WebM and SRT downloads. Label timing estimates, missing codec support and recording status explicitly.
 
 ## Speech and prompt controls
 

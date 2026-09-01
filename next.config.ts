@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  devIndicators: false,
   // The root document reads the locale cookie on each request.
   experimental: {
     // Reference clips go up to 100 MB; the default cuts bodies off at 10 MB.
@@ -20,8 +20,8 @@ const nextConfig: NextConfig = {
 };
 
 export default withSentryConfig(nextConfig, {
-  org: "enra-doo",
-  project: "openstudio-web",
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
   // Uploads source maps when set; never commit it.
   authToken: process.env.SENTRY_AUTH_TOKEN,
   widenClientFileUpload: true,

@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   AudioLinesIcon,
+  ClapperboardIcon,
   ChevronRightIcon,
   ImageIcon,
   ScissorsIcon,
@@ -11,7 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { NewBadge } from "@/components/new-badge"
+import { brandLine } from "@/lib/brand"
 import { FormatRail, GenreRail } from "@/components/studio-rails"
 import { TrendingPresets } from "@/components/trending-presets"
 import { buttonVariants } from "@/components/ui/button"
@@ -86,7 +87,7 @@ async function ToolCard({ tool }: { tool: Tool }) {
 }
 
 const studioCardClass =
-  "relative flex min-h-44.5 flex-1 flex-col justify-between gap-6 overflow-clip rounded-[18px] border bg-panel p-5 outline-none transition-colors hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/50"
+  "relative flex min-h-39 flex-1 flex-col justify-between gap-5 overflow-clip rounded-[18px] border bg-panel p-4 pe-[37%] lg:min-h-44.5 lg:p-5 outline-none transition-colors hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/50"
 
 const eyebrowClass =
   "text-xs/4 font-semibold tracking-[0.08em] text-muted-foreground uppercase"
@@ -138,48 +139,22 @@ export default async function ExplorePage() {
           aria-label={t("Studios")}
           className="grid shrink-0 gap-4 xl:grid-cols-[minmax(0,1fr)_28.875rem]"
         >
-          <article className="relative flex flex-col justify-between gap-6 overflow-clip rounded-[18px] border bg-panel bg-radial-[circle_at_75%_50%] from-primary/9 to-transparent to-50% p-5 sm:p-7 md:min-h-93">
-            <div className="flex items-center gap-2">
-              <NewBadge />
-              <p className="text-[13px]/4 font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+          <article className="wahaj-cover relative isolate flex flex-col justify-center overflow-clip rounded-[18px] border bg-panel px-5 py-7 sm:px-9 md:min-h-98">
+            <Image
+              src={genreImage("epic")}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1280px) 65vw, 100vw"
+              className="wahaj-still -z-10 object-cover"
+            />
+            <div className="relative flex max-w-100 flex-col items-start gap-4.5">
+              <p className="flex items-center gap-2 text-sm font-medium text-soft">
+                <ClapperboardIcon className="size-4 text-primary" aria-hidden="true" />
                 {t("Cinema Studio")}
               </p>
-            </div>
-
-            {/* Three genre stills, fanned: beside the copy when there is room, above it when not. */}
-            <div
-              aria-hidden="true"
-              className="relative mx-auto aspect-530/372 w-full max-w-80 md:absolute md:top-1/2 md:end-0 md:w-77 md:max-w-none md:-translate-y-1/2 lg:w-132.5 xl:max-[1399px]:w-82"
-            >
-              <Image
-                src={genreImage("epic")}
-                alt=""
-                width={200}
-                height={200}
-                className="absolute top-[24.2%] left-[1.1%] aspect-square w-[37.7%] -rotate-7 rounded-xl object-cover opacity-85 lg:rounded-2xl"
-              />
-              <Image
-                src={genreImage("action")}
-                alt=""
-                width={200}
-                height={200}
-                className="absolute top-[24.2%] left-[60.4%] aspect-square w-[37.7%] rotate-7 rounded-xl object-cover opacity-85 lg:rounded-2xl"
-              />
-              <Image
-                src={genreImage("noir")}
-                alt=""
-                width={250}
-                height={250}
-                priority
-                className="absolute top-[16.4%] left-[26%] aspect-square w-[47.2%] rounded-[14px] border-2 border-white/20 object-cover lg:rounded-[18px]"
-              />
-            </div>
-
-            <div className="relative flex max-w-100 flex-col gap-4.5">
-              <h1 className="font-heading text-[32px]/8.5 font-bold tracking-[-0.02em] uppercase sm:text-[44px]/11.5">
-                {t("Set the camera.")}
-                <br />
-                <span className="text-primary">{t("Shoot the impossible.")}</span>
+              <h1 className="wahaj-title font-heading font-bold">
+                {brandLine[t.locale]}
               </h1>
               <p className="max-w-85 text-sm/5.25 text-soft">
                 {t("Direct the shot like a film set: pick the genre, camera, lens, light and movement.")}
@@ -209,9 +184,16 @@ export default async function ExplorePage() {
 
           <div className="grid gap-4 sm:grid-cols-2 xl:flex xl:flex-col">
             <Link href="/studios/marketing" className={studioCardClass}>
+              <Image
+                src={formatImage("hyper-motion")}
+                alt=""
+                width={112}
+                height={144}
+                className="absolute inset-y-3 end-3 h-[calc(100%-1.5rem)] w-[29%] rounded-xl object-cover lg:hidden"
+              />
               <p className={eyebrowClass}>{t("Marketing Studio")}</p>
-              <div className="flex max-w-52.5 flex-col gap-1.5">
-                <h2 className="font-heading text-[22px]/6 font-bold tracking-[-0.01em] uppercase">
+              <div className="flex max-w-52 flex-col gap-1.5">
+                <h2 className="font-heading text-xl/6 font-bold tracking-[-0.01em] lg:text-[22px]">
                   {t("Product photo to video ad")}
                 </h2>
                 <p className="text-[13px]/4.75 text-muted-foreground">
@@ -247,9 +229,16 @@ export default async function ExplorePage() {
             </Link>
 
             <Link href="/studios/lipsync" className={studioCardClass}>
+              <Image
+                src={genreImage("drama")}
+                alt=""
+                width={112}
+                height={144}
+                className="absolute inset-y-3 end-3 h-[calc(100%-1.5rem)] w-[29%] rounded-xl object-cover lg:hidden"
+              />
               <p className={eyebrowClass}>{t("Lipsync Studio")}</p>
-              <div className="flex max-w-52.5 flex-col gap-1.5">
-                <h2 className="font-heading text-[22px]/6 font-bold tracking-[-0.01em] uppercase">
+              <div className="flex max-w-52 flex-col gap-1.5">
+                <h2 className="font-heading text-xl/6 font-bold tracking-[-0.01em] lg:text-[22px]">
                   {t("Make any portrait talk")}
                 </h2>
                 <p className="text-[13px]/4.75 text-muted-foreground">

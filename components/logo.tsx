@@ -1,28 +1,20 @@
-import { cn } from "@/lib/utils"
+import Image from "next/image"
+import { brandName } from "@/lib/brand"
+import { getLocale } from "@/lib/i18n/server"
 
-export function Logo({ className }: { className?: string }) {
+export async function Logo({ compact = false }: { compact?: boolean }) {
+  const locale = await getLocale()
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
-      <span className="flex size-7.5 shrink-0 items-center justify-center rounded-md bg-foreground">
-        <svg
-          viewBox="0 0 18 18"
-          aria-hidden="true"
-          className="size-4.5 text-background"
-        >
-          <circle
-            cx="9"
-            cy="9"
-            r="6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-          />
-          <circle cx="9" cy="9" r="1.8" fill="currentColor" />
-        </svg>
-      </span>
-      <span className="font-heading text-base/5 font-bold tracking-[-0.01em]">
-        Wahaj
-      </span>
-    </span>
+    <picture className="block shrink-0">
+      {compact && <source media="(max-width: 479px), (min-width: 768px) and (max-width: 1023px)" srcSet="/brand/wahaj.svg" />}
+      <Image
+        src={`/brand/wahaj-${locale}.svg`}
+        alt={brandName[locale]}
+        width={locale === "ar" ? 246 : 296}
+        height={96}
+        unoptimized
+        className="h-9 w-auto max-w-none"
+      />
+    </picture>
   )
 }

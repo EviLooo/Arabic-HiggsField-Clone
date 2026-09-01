@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>Wahaj</title><rect width="128" height="128" rx="29" fill="#100E13"/><g transform="translate(16 16) scale(1)">
+<defs>
+<linearGradient id="alight" x1="0.95" y1="0" x2="0.2" y2="1">
+ <stop stop-color="#FFDF8C"/><stop offset=".43" stop-color="#FFAA68"/><stop offset="1" stop-color="#FF634D"/>
+</linearGradient>
+<linearGradient id="afold" x1="0" y1=".5" x2="1" y2=".82">
+ <stop stop-color="#CE3026" stop-opacity="0"/><stop offset="1" stop-color="#A01E33" stop-opacity=".66"/>
+</linearGradient>
+</defs>
+<path fill="url(#alight)" fill-rule="evenodd" d="M54 4C74 4 89 19 89 39C89 70 61 92 28 92H7L16 76H28C41 76 52 72 60 65C56 67 51 68 46 68C29 68 19 55 19 39C19 19 34 4 54 4ZM45 25Q42 23 42 27V50Q42 54 46 52L66 41Q70 38.5 66 36Z"/>
+<path fill="url(#afold)" d="M19 39C19 55 29 68 46 68C51 68 56 67 60 65C67 59 71 51 72 44C63 56 34 64 19 39Z"/></g></svg>

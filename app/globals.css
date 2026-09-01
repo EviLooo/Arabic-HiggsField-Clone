@@ -11,7 +11,7 @@
   /* The widest any screen lays out: past it, content centres instead of stretching. */
   --container-page: 96rem;
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-display-latin), var(--font-display-arabic), sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -64,48 +64,50 @@
  */
 :root {
   color-scheme: dark;
-  --background: #0b0c0e;
-  --foreground: #ffffff;
-  --card: #16171a;
-  --card-foreground: #ffffff;
-  --popover: #16171a;
-  --popover-foreground: #ffffff;
-  --primary: #d1fe17;
-  --primary-foreground: #0b0c0e;
-  --secondary: #1f2024;
-  --secondary-foreground: #ffffff;
-  --muted: #1b1c20;
-  --muted-foreground: #8b8d93;
-  --accent: #1f2024;
-  --accent-foreground: #ffffff;
+  --background: #100E13;
+  --foreground: #FFF6EB;
+  --card: #1E1A22;
+  --card-foreground: #FFF6EB;
+  --popover: #1E1A22;
+  --popover-foreground: #FFF6EB;
+  --primary: #FFAA68;
+  --honey: #FFDC88;
+  --coral: #FF634D;
+  --primary-foreground: #100E13;
+  --secondary: #302931;
+  --secondary-foreground: #FFF6EB;
+  --muted: #272229;
+  --muted-foreground: #B4A9B0;
+  --accent: #302931;
+  --accent-foreground: #FFF6EB;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(255 255 255 / 6%);
+  --border: rgb(255 234 218 / 9%);
   --input: rgb(255 255 255 / 12%);
-  --ring: #d1fe17;
-  --chart-1: #d1fe17;
-  --chart-2: #8b8d93;
-  --chart-3: #6e7076;
-  --chart-4: #26272b;
-  --chart-5: #1f2024;
+  --ring: #FFAA68;
+  --chart-1: #FFAA68;
+  --chart-2: #B4A9B0;
+  --chart-3: #A096A0;
+  --chart-4: #393039;
+  --chart-5: #302931;
   --radius: 0.625rem;
-  --sidebar: #111214;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #d1fe17;
-  --sidebar-primary-foreground: #0b0c0e;
-  --sidebar-accent: #1f2024;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgb(255 255 255 / 6%);
-  --sidebar-ring: #d1fe17;
+  --sidebar: #17141B;
+  --sidebar-foreground: #FFF6EB;
+  --sidebar-primary: #FFAA68;
+  --sidebar-primary-foreground: #100E13;
+  --sidebar-accent: #302931;
+  --sidebar-accent-foreground: #FFF6EB;
+  --sidebar-border: rgb(255 234 218 / 9%);
+  --sidebar-ring: #FFAA68;
 
   /* Surfaces: background < panel < card < muted < secondary < raised. */
-  --panel: #111214;
-  --raised: #26272b;
-  --track: #2a2b30;
-  --primary-shadow: #8fb000;
+  --panel: #17141B;
+  --raised: #393039;
+  --track: #403843;
+  --primary-shadow: #B95339;
   /* Text steps between foreground and muted-foreground, and below it. */
-  --soft: #c9cbd0;
-  --subtle: #a4a6ac;
-  --faint: #6e7076;
+  --soft: #E5DADB;
+  --subtle: #C9BBC1;
+  --faint: #A096A0;
 }
 
 @layer base {
@@ -131,7 +133,7 @@
 }
 
 /* Arabic letter joins and vowel marks need untracked, taller lines. */
-html[lang="ar"] body, html[lang="ar"] .font-heading {
+html[lang="ar"] body {
   font-family: var(--font-arabic), var(--font-inter), sans-serif;
 }
 html[lang="ar"] :is(h1,h2,h3,p,span,a,button,label,textarea) {
@@ -141,4 +143,45 @@ html[lang="ar"] :is(h1,h2,h3,p,span,a,button,label,textarea) {
 }
 html[dir="rtl"] :is(.lucide-chevron-right,.lucide-chevron-left,.lucide-arrow-left,.lucide-arrow-right) {
   transform: scaleX(-1);
+}
+
+/* Keep the focal point opposite the copy in both reading directions. */
+.wahaj-cover {
+  background-color: #1D1518;
+  background-image: radial-gradient(ellipse at 48% 52%, #7f452c70, transparent 65%);
+}
+.wahaj-cover .wahaj-still {
+  inset-inline-start: auto !important;
+  inset-inline-end: 0 !important;
+  width: 74% !important;
+  object-position: 50% 57%;
+  mask-image: linear-gradient(to right, #000 12%, #000c 43%, transparent 95%);
+  filter: sepia(.28) saturate(1.2);
+}
+[dir="ltr"] .wahaj-cover .wahaj-still { transform: scaleX(-1); }
+
+.wahaj-cover .wahaj-title {
+  font-size: clamp(2.75rem, 4.35vw, 4rem);
+  max-inline-size: 7.7em;
+  text-wrap: balance;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  color: var(--foreground);
+}
+html[lang="ar"] .wahaj-cover .wahaj-title {
+  line-height: 1.29;
+  max-inline-size: 5.9em;
+}
+@media (width < 48rem) {
+  .wahaj-cover { padding-block-start: clamp(11rem, 52vw, 17rem); }
+  .wahaj-cover .wahaj-still {
+    width: 100% !important;
+    height: 74% !important;
+    mask-image: linear-gradient(#000 15%, #000d 44%, transparent 96%);
+  }
+  .wahaj-cover .wahaj-title,
+  html[lang="ar"] .wahaj-cover .wahaj-title {
+    font-size: clamp(1.85rem, 7vw, 2.5rem);
+    max-inline-size: 100%;
+  }
 }

@@ -159,7 +159,7 @@ export function AdEditor() {
           )}
           <Button disabled={!ready || busy} onClick={save}>{t(busy ? "Exporting… Keep this tab visible" : "Export video")}</Button>
           <Button variant="outline" disabled={!ready || !captions.length}
-            onClick={() => download(new Blob([subtitles(captions, seconds)], { type: "text/plain;charset=utf-8" }), "studio.srt")}>
+            onClick={() => download(new Blob([subtitles(captions, seconds)], { type: "text/plain;charset=utf-8" }), "wahaj.srt")}>
             SRT
           </Button>
         </div>

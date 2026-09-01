@@ -22,7 +22,8 @@ export function drawAd(canvas: HTMLCanvasElement, source: Artwork, copy: AdCopy,
   gradient.addColorStop(1, "rgba(0,0,0,.94)")
   ctx.fillStyle = gradient
   ctx.fillRect(0, 590, 720, 690)
-  const family = getComputedStyle(document.documentElement).getPropertyValue("--font-arabic")
+  const theme = getComputedStyle(document.documentElement)
+  const family = theme.getPropertyValue("--font-arabic")
   function text(value: string, y: number, size: number, color = "white") {
     ctx.textAlign = "center"
     ctx.direction = /\p{Script=Arabic}/u.test(value) ? "rtl" : "ltr"
@@ -39,11 +40,11 @@ export function drawAd(canvas: HTMLCanvasElement, source: Artwork, copy: AdCopy,
   text(copy.headline, 908, 58)
   text(copy.offer, 988, 43)
   if (copy.action) {
-    ctx.fillStyle = "#d2ff32"
+    ctx.fillStyle = theme.getPropertyValue("--primary").trim()
     ctx.beginPath()
     ctx.roundRect(140, 1030, 440, 86, 20)
     ctx.fill()
-    text(copy.action, 1086, 36, "#101010")
+    text(copy.action, 1086, 36, theme.getPropertyValue("--primary-foreground").trim())
   }
 }
 
@@ -88,7 +89,7 @@ export async function recordAd(
       if (signal.aborted || document.hidden || !blob.size || performance.now() - start < seconds * 1000 - 50) {
         throw new Error("Interrupted export")
       }
-      download(blob, format === "video/mp4" ? "studio.mp4" : "studio.webm")
+      download(blob, format === "video/mp4" ? "wahaj.mp4" : "wahaj.webm")
     } finally {
       clearInterval(timer)
     }

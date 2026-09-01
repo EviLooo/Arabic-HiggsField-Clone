@@ -1,4 +1,10 @@
-# Wahaj · Arabic edition
+# وَهَج · Wahaj
+
+**من فكرة إلى مشهد** — From idea to scene
+
+![Wahaj identity](docs/wahaj-brand.png)
+
+[Visual identity](docs/wahaj.md) · [Arabic logo](public/brand/wahaj-ar.svg) · [English logo](public/brand/wahaj-en.svg)
 
 ## Local preview
 
@@ -18,7 +24,7 @@ Run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`. With th
 
 ## Live setup
 
-See the upstream instructions below for the required credentials and worker setup. Use your own Trigger.dev project reference in trigger.config.ts and your own Sentry project before deploying. No live model, accent, billing or account behavior has been verified in local preview. The speech language option requests provider support. The portrait studio uses separate video models, where accent selection is experimental. Test with fluent speakers before advertising dialect support.
+See the upstream instructions below for the required credentials and worker setup. Use your own Trigger.dev project reference in trigger.config.ts and your own Sentry project via SENTRY_ORG and SENTRY_PROJECT before deploying. No live model, accent, billing or account behavior has been verified in local preview. The speech language option requests provider support. The portrait studio uses separate video models, where accent selection is experimental. Test with fluent speakers before advertising dialect support.
 
 See [the layout brief](docs/arabic-design.md) for the Arabic interface. The original author and upstream repository are credited below. Skip the upstream clone command when working from this checkout.
 
@@ -147,7 +153,7 @@ Open [localhost:3000](http://localhost:3000), sign in and create an organization
 
 - Deploy the web app and the Trigger.dev tasks separately. Use the production Trigger.dev key on the web server and run the migrations against your production database.
 - Point Clerk's billing webhook at `/api/webhooks/clerk` and set `CLERK_WEBHOOK_SIGNING_SECRET` on the web server. The [webhook handler](app/api/webhooks/clerk/route.ts) lists the subscription events to enable.
-- For optional Sentry monitoring, set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN`. Replace the organization and project in [next.config.ts](next.config.ts) before configuring `SENTRY_AUTH_TOKEN` for source maps.
+- For optional Sentry monitoring, set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN`. Set `SENTRY_ORG` and `SENTRY_PROJECT` before configuring `SENTRY_AUTH_TOKEN` for source maps.
 
 ## 📄 License
 
