@@ -7,7 +7,7 @@ export type Preset = {
 }
 
 function preset(slug: string, name: string, direction: string): Preset {
-  return { slug, name, image: `/art/presets/${slug}.jpg`, direction }
+  return { slug, name, image: `/wahaj-art/presets/${slug}.jpg`, direction }
 }
 
 export const presets: Preset[] = [

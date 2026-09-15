@@ -9,7 +9,7 @@ test("preview preserves a mixed Arabic draft and local file across a language sw
   await expect(page).toHaveTitle(/وَهَج/)
   const draft = "عطر نُور NOOR 5 بسعر 149 ر.س."
   await page.locator("textarea").first().fill(draft)
-  await page.locator('input[type="file"]').first().setInputFiles("public/art/studios/formats/product-shot.jpg")
+  await page.locator('input[type="file"]').first().setInputFiles("public/wahaj-art/studios/formats/product-shot.jpg")
   await expect(page.locator('img[src^="blob:"]')).toHaveCount(1)
   await page.getByRole("button", { name: "English" }).click()
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr")

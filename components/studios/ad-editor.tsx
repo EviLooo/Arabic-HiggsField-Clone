@@ -53,7 +53,7 @@ export function AdEditor() {
   const [position, setPosition] = useState(0)
   const { asset, choose } = useAsset()
   const { asset: narration, choose: chooseAudio } = useAsset()
-  const url = asset?.url ?? "/art/studios/formats/product-shot.jpg"
+  const url = asset?.url ?? "/wahaj-art/studios/formats/product-shot.jpg"
   const kind = asset?.kind ?? "image"
   const seconds = clipLength || length
   const captions = captionLines(script)

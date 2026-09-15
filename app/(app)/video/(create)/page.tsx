@@ -67,7 +67,7 @@ export default async function CreateVideoPage() {
                   {t("or start from a prompt alone")}
                 </span>
                 <Image
-                  src="/art/explore/frame.jpg"
+                  src="/wahaj-art/explore/frame.jpg"
                   alt=""
                   width={132}
                   height={88}
@@ -85,21 +85,21 @@ export default async function CreateVideoPage() {
                 className="flex h-59 items-center justify-center gap-2.5 overflow-clip rounded-[16px] bg-card"
               >
                 <Image
-                  src="/art/presets/low-angle.jpg"
+                  src="/wahaj-art/presets/low-angle.jpg"
                   alt=""
                   width={96}
                   height={150}
                   className="h-37.5 w-24 shrink-0 rounded-lg object-cover opacity-60"
                 />
                 <Image
-                  src="/art/presets/360-orbit.jpg"
+                  src="/wahaj-art/presets/360-orbit.jpg"
                   alt=""
                   width={132}
                   height={184}
                   className="h-46 w-33 shrink-0 rounded-[12px] border-2 border-primary object-cover"
                 />
                 <Image
-                  src="/art/presets/timelapse.jpg"
+                  src="/wahaj-art/presets/timelapse.jpg"
                   alt=""
                   width={96}
                   height={150}
@@ -118,7 +118,7 @@ export default async function CreateVideoPage() {
               >
                 <div className="relative flex h-4/5 w-[86%] items-center justify-center overflow-clip rounded-xl border-3 border-foreground">
                   <Image
-                    src="/art/explore/video.jpg"
+                    src="/wahaj-art/explore/video.jpg"
                     alt=""
                     fill
                     sizes="33vw"

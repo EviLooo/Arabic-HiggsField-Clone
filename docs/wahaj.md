@@ -27,7 +27,7 @@ Alexandria carries the name and display headings. Use IBM Plex Sans Arabic for A
 Desktop, shown left to right
 
     [Language / account]        [Studios   Audio   Image   Video   Explore]   [وهج ◒]
-    [Product ad]                [Single sunlit mountain still]             [من فكرة]
+    [Product ad]                [Single sunlit desert still]             [من فكرة]
     [Talking portrait]                                        [إلى مشهد]
                                                               [Studio action]
 
@@ -42,7 +42,7 @@ Keep the existing studio order. Right-align Arabic copy and mirror the reading o
 
 ## Final composition
 
-The cinema cover uses the existing mountain still with light cutting through cloud. Place the rider opposite the headline, let the image fade into the text area, and keep the full name in the header. The cover is a single composition so that the glow in the artwork connects with the name. In the sharing graphic, pair the outlined Arabic name with a single oversized mark.
+The cinema cover uses the original desert still with a saffron cape against the setting sun. Place the figure opposite the headline, let the image fade into the text area, and keep the full name in the header. The cover is a single composition so that the glow in the artwork connects with the name. In the sharing graphic, pair the outlined Arabic name with a single oversized mark.
 
 ## Artwork
 

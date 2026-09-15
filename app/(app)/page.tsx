@@ -17,7 +17,7 @@ import { FormatRail, GenreRail } from "@/components/studio-rails"
 import { TrendingPresets } from "@/components/trending-presets"
 import { buttonVariants } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { formatImage, genreImage } from "@/lib/studios"
+import { formatImage } from "@/lib/studios"
 import { cn } from "@/lib/utils"
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -141,7 +141,7 @@ export default async function ExplorePage() {
         >
           <article className="wahaj-cover relative isolate flex flex-col justify-center overflow-clip rounded-[18px] border bg-panel px-5 py-7 sm:px-9 md:min-h-98">
             <Image
-              src={genreImage("epic")}
+              src="/wahaj-art/explore/cinema.jpg"
               alt=""
               fill
               priority
@@ -185,7 +185,7 @@ export default async function ExplorePage() {
           <div className="grid gap-4 sm:grid-cols-2 xl:flex xl:flex-col">
             <Link href="/studios/marketing" className={studioCardClass}>
               <Image
-                src={formatImage("hyper-motion")}
+                src="/wahaj-art/explore/advert.jpg"
                 alt=""
                 width={112}
                 height={144}
@@ -219,7 +219,7 @@ export default async function ExplorePage() {
                   className="absolute top-7.5 left-32 h-30.75 w-23 rotate-8 rounded-[10px] object-cover opacity-85"
                 />
                 <Image
-                  src={formatImage("hyper-motion")}
+                  src="/wahaj-art/explore/advert.jpg"
                   alt=""
                   width={105}
                   height={140}
@@ -230,7 +230,7 @@ export default async function ExplorePage() {
 
             <Link href="/studios/lipsync" className={studioCardClass}>
               <Image
-                src={genreImage("drama")}
+                src="/wahaj-art/explore/portrait.jpg"
                 alt=""
                 width={112}
                 height={144}
@@ -250,7 +250,7 @@ export default async function ExplorePage() {
                 className="absolute top-1/2 end-5 h-36 w-45 -translate-y-1/2 overflow-clip rounded-xl max-lg:hidden"
               >
                 <Image
-                  src={genreImage("drama")}
+                  src="/wahaj-art/explore/portrait.jpg"
                   alt=""
                   fill
                   sizes="180px"

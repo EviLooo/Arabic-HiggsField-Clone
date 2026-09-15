@@ -128,13 +128,13 @@ export const EDIT_MODES = [
     id: "motion",
     name: "Motion transfer",
     description: "Keep the motion, camera and timing. Rebuild the cast, scene and look.",
-    image: "/art/modes/motion.jpg",
+    image: "/wahaj-art/modes/motion.jpg",
   },
   {
     id: "swap",
     name: "Objects swap",
     description: "Change one element, like a person, product or outfit. The rest stays.",
-    image: "/art/modes/swap.jpg",
+    image: "/wahaj-art/modes/swap.jpg",
   },
 ] as const
 
