@@ -1,14 +1,39 @@
-# وَهَج · Wahaj
+# وَهَج · Wahaj | Arabic HiggsField Clone
 
-**من فكرة إلى مشهد** — From idea to scene
+> **Beta — Development paused**
+>
+> Development is currently paused due to other commitments.
 
-![Wahaj identity](docs/wahaj-brand.png)
+**من فكرة إلى مشهد** · صمّم إعلانًا عموديًا بالعربية، وأضف عرضك وتعليقك الصوتي، ثم صدّر الفيديو من المتصفح.
 
-[Visual identity](docs/wahaj.md) · [Arabic logo](public/brand/wahaj-ar.svg) · [English logo](public/brand/wahaj-en.svg)
+Wahaj is an Arabic-first creative studio inspired by Higgsfield. Switch between Arabic and English while keeping your draft. Try the local editor without an account, or connect your own services for AI generation.
+
+[Quick start](#start-here) · [Create an ad](#create-a-local-ad) · [Live AI setup](#connected-setup-for-live-ai) · [Brand guide](docs/wahaj.md)
+
+![Wahaj desktop studio in Arabic](docs/desktop.png)
+
+[Mobile preview](docs/mobile.png) · [Visual identity](docs/wahaj-brand.png)
+
+## What you can make
+
+- **Vertical ads** — Combine a photo or clip with Arabic headlines, an offer and a call to action. Export a 720 × 1280 video in your browser.
+- **Captioned videos** — Add narration, preview timed captions and download a UTF-8 SRT file.
+- **AI images and video** — Connect the generation services below to run background jobs and track credits by organization.
+
+## Technology
+
+Next.js 16 and TypeScript power the interface. Clerk manages organizations and billing. Drizzle connects to PostgreSQL, and private S3-compatible storage holds media. Trigger.dev runs generation tasks through AI Gateway.
 
 ## Start here
 
-Extract the Wahaj ZIP completely. Install [Node.js](https://nodejs.org/) with npm. Tested with Node 24 and npm 11 on Windows. Internet access is needed for packages and fonts. Open a terminal inside the folder containing package.json.
+[Download the beta ZIP](https://github.com/EviLooo/Arabic-HiggsField-Clone/archive/refs/tags/v0.1.0-beta.zip) and extract it, or clone the repository.
+
+```sh
+git clone https://github.com/EviLooo/Arabic-HiggsField-Clone.git
+cd Arabic-HiggsField-Clone
+```
+
+Install [Node.js](https://nodejs.org/) with npm. Tested with Node 24 and npm 11 on Windows. Internet access is needed for packages and fonts. Open a terminal inside the folder containing package.json.
 
 ## Local preview
 
@@ -47,7 +72,7 @@ Fill all matching fields in .env.local. Use the private bucket endpoint, name, r
 
 Use the Trigger.dev development key locally. The worker also needs access to `DATABASE_URL`, the `AWS_*` variables and `AI_GATEWAY_API_KEY`. Configure them in Trigger.dev for deployed runs.
 
-### 3. Start the app and worker
+### Start the app and worker
 
 Apply the migrations and start Next.js.
 
@@ -81,4 +106,4 @@ Open [127.0.0.1:3041](http://127.0.0.1:3041), sign in and create an organization
 
 [MIT](LICENSE) © 2026 Antonio Erdeljac
 
-Based on the original MIT-licensed source. Use this distribution for the Wahaj edition.
+Derived from the [original MIT-licensed source](https://github.com/code-with-antonio/open-studio), with Arabic localization and Wahaj branding.
